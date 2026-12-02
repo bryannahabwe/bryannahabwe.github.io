@@ -16,6 +16,22 @@ export interface Role {
 
 export const experience: Role[] = [
   {
+    company: "Umba Technologies",
+    url: "https://umbatech.com/",
+    title: "Co-founder & Chief Technology Officer",
+    kind: "Co-founder",
+    period: "2026 — Present",
+    location: "Kampala, Uganda",
+    summary:
+      "A Kampala software company building business systems for organisations in Uganda and East Africa. I lead its technical operations: software architecture, system design and engineering.",
+    highlights: [
+      "Built and run the company's products: SACCO, loan and rental management systems, each an installable web app with a public self-serve demo.",
+      "Designed the platform they share: Spring Boot APIs, PostgreSQL with a database per system, and React web apps.",
+      "Run every system on Docker Swarm, deployed with Ansible: images built from GitLab, zero-downtime rolling deploys with automatic rollback.",
+    ],
+    stack: ["Java", "Spring Boot", "PostgreSQL", "React", "Next.js", "Docker Swarm", "Ansible", "Nginx"],
+  },
+  {
     company: "XENO Investment",
     url: "https://myxeno.com/",
     title: "Software Engineer",

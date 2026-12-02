@@ -537,8 +537,8 @@ export const products = [
   {
     name: "RentFlow",
     tagline: "Multi-tenant rental management",
-    href: "https://rental.askmoozo.com/",
-    role: "Built and run independently",
+    href: "https://umbatech.com/products/rental-management-system",
+    role: "Built and run at Umba Technologies",
     points: [
       "Shared-schema multi-tenancy with isolation enforced in the service layer; manages 10+ landlords.",
       "A payment engine that records which month a payment covers separately from when it was paid.",
@@ -549,8 +549,8 @@ export const products = [
   {
     name: "Church Billionaire SACCO",
     tagline: "Core savings & credit system",
-    href: "https://sacco.askmoozo.com/",
-    role: "Project lead and sole backend engineer",
+    href: "https://umbatech.com/products/sacco-management-system",
+    role: "Project lead and sole backend engineer, Umba Technologies",
     points: [
       "Replaced a spreadsheet process: members, share capital, savings, the loan lifecycle and financial reporting, with audit trails.",
       "Loans checked against share and savings balances, routed through officer and credit committee, with amortisation schedules and arrears flags.",

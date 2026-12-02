@@ -11,6 +11,8 @@ export const profile = {
   since: 2017,
   yearsLabel: "8+ years",
   employer: { name: "XENO Investment", url: "https://myxeno.com/" },
+  /** Company he co-founded. @id matches the Organization on umbatech.com so search engines link the two sites. */
+  company: { name: "Umba Technologies", url: "https://umbatech.com/", id: "https://umbatech.com/#organization", title: "Co-founder & CTO" },
   email: "nahabwebrian24@gmail.com",
   site: "https://bryan.umbatech.com",
   /** Google Search Console "HTML tag" verification code (the content="…" value). Empty = no tag. */
