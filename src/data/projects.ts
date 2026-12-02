@@ -473,63 +473,6 @@ export const projects: Project[] = [
       "The platform ran AU INNOFEST '26 on 29–30 September 2026 at the African Union headquarters.",
     ],
   },
-  {
-    slug: "moozo-school-platform",
-    title: "Moozo: a multi-tenant school platform",
-    kicker: "Product · Multi-tenancy",
-    summary:
-      "A school management platform where every school gets its own isolated database schema the moment it registers — with offline-first attendance and grades, and an alerts engine that tells parents when patterns change.",
-    context: "Moozo · Co-founder",
-    period: "2026",
-    role: "Co-founder and lead backend engineer",
-    status: "Co-founded product",
-    stack: ["Java", "Spring Boot 4", "PostgreSQL", "Redis", "Flyway", "JWT", "WebSocket", "Firebase FCM", "Africa's Talking", "Docker"],
-    problem: [
-      "Schools need records they can trust — attendance, grades, discipline, health — and parents need to hear about problems early. But many classrooms have unreliable connectivity, and every school expects its data to be strictly its own.",
-    ],
-    constraints: [
-      "Hard data isolation between schools on shared infrastructure.",
-      "Teachers record attendance and grades on devices that go offline.",
-      "Parents are reached by SMS and push, through more than one provider.",
-    ],
-    flowTitle: "Platform shape",
-    flow: [
-      { label: "School registers", detail: "A dedicated PostgreSQL schema is provisioned automatically." },
-      { label: "Tenant filter", detail: "Each request bound to its school's schema via Hibernate multi-tenancy." },
-      { label: "12 modules", detail: "Auth, staff roles, enrolment, attendance, grades, discipline, health, wellbeing, parents…" },
-      { label: "Offline sync", detail: "Batch endpoints process each record independently on reconnect." },
-      { label: "Alerts engine", detail: "Cross-module patterns notify parents via SMS and push." },
-    ],
-    decisions: [
-      {
-        title: "Schema-per-tenant",
-        choice: "One PostgreSQL schema per school, created on registration.",
-        alternatives: "Shared tables with a tenant column; a database per school.",
-        why: "Stronger isolation than a column, far cheaper to operate than a database per school.",
-      },
-      {
-        title: "Per-record batch results",
-        choice: "Offline batches are processed record by record, each with its own result.",
-        alternatives: "All-or-nothing batch transactions.",
-        why: "One bad record shouldn't throw away a teacher's whole morning of attendance.",
-      },
-      {
-        title: "Provider-agnostic messaging",
-        choice: "A reusable SMS starter with pluggable providers, published as a library.",
-        alternatives: "Provider code embedded in the core service.",
-        why: "Switching or adding a provider is configuration, not a code change.",
-      },
-    ],
-    implementation: [
-      "Twelve connected backend modules from authentication and role-based staff management to wellbeing and parent access.",
-      "An alerts engine that watches for repeated absence, grades falling across subjects and sudden attendance changes.",
-      "JWT, WebSocket updates, Firebase push and Africa's Talking SMS, documented with OpenAPI 3.",
-    ],
-    outcomes: [
-      "Each new school is isolated automatically at registration — no manual provisioning.",
-      "Teachers can capture records offline without risking partial-sync data loss.",
-    ],
-  },
 ];
 
 /** Products I run, shown as compact cards rather than full case studies. */
@@ -570,7 +513,6 @@ export const projectOrder = [
   "strangler-migration",
   "au-innofest-platform",
   "notification-platform",
-  "moozo-school-platform",
   "core-platform-hardening",
 ];
 export const orderedProjects = projectOrder.map((slug) => getProject(slug)!).filter(Boolean);

@@ -1,7 +1,7 @@
 ---
 /** Illustrated card headers — drawn, not stock photography. */
 interface Props {
-  variant: "investing" | "mobile-money" | "school";
+  variant: "investing" | "mobile-money" | "tenants";
 }
 const { variant } = Astro.props;
 ---
@@ -58,15 +58,15 @@ const { variant } = Astro.props;
     </g>
   )}
 
-  {variant === "school" && (
+  {variant === "tenants" && (
     <g>
       {[0, 1, 2, 3].map((c) =>
         [0, 1].map((r) => (
           <g transform={`translate(${44 + c * 82} ${30 + r * 58})`}>
             <rect width="66" height="44" rx="6" fill="#123063" stroke="#93b4f5" stroke-opacity={c === 1 && r === 0 ? 0.9 : 0.3} stroke-width="1.5" />
-            <path d="M14 26 L33 14 L52 26" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linejoin="round" />
-            <rect x="20" y="26" width="26" height="10" fill="none" stroke="#60a5fa" stroke-width="2" />
-            <text x="6" y="12" font-family="ui-monospace, monospace" font-size="6" fill="#93b4f5">{`school_${r * 4 + c + 1}`}</text>
+            <rect x="18" y="18" width="30" height="18" rx="2" fill="none" stroke="#60a5fa" stroke-width="2" />
+            <path d="M18 19 L33 29 L48 19" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linejoin="round" />
+            <text x="6" y="12" font-family="ui-monospace, monospace" font-size="6" fill="#93b4f5">{`tenant_${r * 4 + c + 1}`}</text>
           </g>
         ))
       )}
