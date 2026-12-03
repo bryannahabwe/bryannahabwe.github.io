@@ -16,7 +16,8 @@ const schema = [
     name: `About ${profile.name}`,
     description,
     mainEntity: { "@id": `${profile.site}/#person` },
-    dateModified: new Date().toISOString().slice(0, 10),
+    // ISO 8601 date-time with a timezone, as Google requires for ProfilePage. Update it when the bio changes.
+    dateModified: "2026-12-02T12:00:00+03:00",
   },
 ];
 ---
