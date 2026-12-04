@@ -2,7 +2,7 @@
   "name": "Nahabwe Brian — Senior Backend Engineer",
   "short_name": "Nahabwe Brian",
   "icons": [{ "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }],
-  "theme_color": "#2D2B28",
-  "background_color": "#2D2B28",
+  "theme_color": "#17140F",
+  "background_color": "#17140F",
   "display": "browser"
 }
