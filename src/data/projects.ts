@@ -36,6 +36,8 @@ export interface Project {
   decisions: Decision[];
   implementation: string[];
   outcomes: string[];
+  /** Optional verified figure shown above the case study (must be on the CV). */
+  headline?: { figure: string; text: string };
 }
 
 export const projects: Project[] = [
@@ -49,6 +51,7 @@ export const projects: Project[] = [
     period: "2022 — 2026",
     role: "Core engineer on the rebuild and the platform migration",
     status: "In production",
+    headline: { figure: ">90%", text: "of client deposits now arrive through the MTN and Airtel mobile-money integrations." },
     stack: ["Java 25", "Spring Boot 4.1", "Resilience4j", "Kafka", "Redis", "k6", "WireMock"],
     problem: [
       "Every deposit and withdrawal in the investment platform ultimately becomes a call to a mobile-money provider. The original client was written for the happy path: no connect or read timeouts, no retry policy, no circuit breaker, and a fresh OAuth token fetched on every single call.",
@@ -516,3 +519,89 @@ export const projectOrder = [
   "core-platform-hardening",
 ];
 export const orderedProjects = projectOrder.map((slug) => getProject(slug)!).filter(Boolean);
+
+/** Cards in the home page "Selected work" grid. Copy traces to the CV and the case studies. */
+export interface WorkCard {
+  label: string;
+  meta: string;
+  status?: "live" | "running";
+  title: string;
+  text: string;
+  tags: string[];
+  href: string;
+  cta: string;
+  external?: boolean;
+  wide?: boolean;
+  shot?: "umba";
+}
+
+export const workCards: WorkCard[] = [
+  {
+    label: "Mobile-money gateway",
+    meta: "In production",
+    status: "live",
+    title: "XENO — payments that fail safely",
+    text: "The service behind deposits and withdrawals through MTN and Airtel mobile money — now the route for more than 90% of client deposits. Rebuilt so a slow provider can't take the platform down or lose a callback.",
+    tags: ["Payments", "Java 25", "Spring Boot 4.1", "Kafka"],
+    href: "/work/mobile-money-gateway/",
+    cta: "Read the case study",
+    wide: true,
+  },
+  {
+    label: "USSD investing",
+    meta: "2023 — 2026",
+    title: "Investing on any phone",
+    text: "Open an account, set goals and invest from a basic feature phone, across two networks. Under 500 ms responses while monthly visitors grew from 50,000 to over 200,000.",
+    tags: ["WebFlux", "Reactive Redis", "Kafka"],
+    href: "/work/ussd-investing/",
+    cta: "Read the case study",
+  },
+  {
+    label: "Bank & MNO payments",
+    meta: "Contract",
+    title: "Rexial — real-time payments",
+    text: "Event-driven services connecting banks and mobile networks for direct debits, merchant collections and settlement reporting, on Google Cloud.",
+    tags: ["Kafka", "GKE", "Cloud Run"],
+    href: "/work/payments-platform/",
+    cta: "Read the case study",
+  },
+  {
+    label: "Events platform",
+    meta: "Consulting",
+    title: "African Union — AU INNOFEST ’26",
+    text: "Bilingual programme, speakers and QR-coded accreditation for a two-day event at AU headquarters. Designed, built and shipped solo in two months.",
+    tags: ["Spring Boot", "React", "GCP"],
+    href: "/work/au-innofest-platform/",
+    cta: "Read the case study",
+  },
+  {
+    label: "Business systems",
+    meta: "2026 — now",
+    title: "Umba — SACCO, loans & rentals",
+    text: "Three installable web apps for organisations in East Africa, each with a public self-serve demo, on one shared Spring Boot and React platform.",
+    tags: ["Spring Boot", "Next.js", "Docker Swarm"],
+    href: "https://demo-sacco.umbatech.com/",
+    cta: "Try the live demo",
+    external: true,
+    shot: "umba",
+  },
+  {
+    label: "Legacy migration",
+    meta: "In progress",
+    status: "running",
+    title: "Off a monolith, one endpoint at a time",
+    text: "Moving a staff console from Grails to Spring Boot 4 behind per-endpoint switches — reversible slices instead of a big-bang cutover, recorded in 29 ADRs.",
+    tags: ["Strangler pattern", "Keycloak", "MySQL"],
+    href: "/work/strangler-migration/",
+    cta: "Read the case study",
+  },
+  {
+    label: "Notifications",
+    meta: "2026",
+    title: "Multi-tenant SMS, email & push",
+    text: "One shared service for every channel, with tenant isolation enforced by PostgreSQL itself and new providers added as drop-in plugins.",
+    tags: ["PostgreSQL RLS", "Kafka", "Testcontainers"],
+    href: "/work/notification-platform/",
+    cta: "Read the case study",
+  },
+];

@@ -1,199 +1,51 @@
 ---
+import { Image } from "astro:assets";
 import Icon from "./Icon.astro";
-import ProjectArt from "./ProjectArt.astro";
+import umbaShot from "../assets/umba-sacco-demo.jpg";
+import { workCards } from "../data/projects";
+import { cvHref } from "../data/profile";
 
-const featured = [
-  {
-    slug: "core-platform-hardening",
-    art: "investing",
-    category: "Fintech",
-    title: "Investment Management Platform",
-    summary: "The core platform behind a digital fund manager — secured withdrawals, event-driven integration and identity migration.",
-    tags: ["Groovy/Grails", "MySQL", "Kafka", "Keycloak"],
-  },
-  {
-    slug: "mobile-money-gateway",
-    art: "mobile-money",
-    category: "Payments",
-    title: "Mobile Money Integrations",
-    summary: "MTN MoMo and Airtel Money for deposits and withdrawals — now carrying 90%+ of client deposits.",
-    tags: ["Java", "Spring Boot", "Kafka", "Redis"],
-  },
-  {
-    slug: "notification-platform",
-    art: "tenants",
-    category: "Platform · Multi-tenant",
-    title: "Notification Platform",
-    summary: "One service for SMS, email, WhatsApp and push, with tenant isolation enforced by PostgreSQL row-level security.",
-    tags: ["Spring Boot", "PostgreSQL RLS", "Kafka"],
-  },
-] as const;
+const pad = (n: number) => String(n).padStart(2, "0");
 ---
 
-<section id="projects" class="section" aria-labelledby="projects-title">
-  <div class="container">
-    <div class="head">
-      <div>
-        <h2 id="projects-title" class="kicker">Selected Projects</h2>
-        <p class="sub">Real-world systems, written up as engineering case studies.</p>
-      </div>
-      <a class="all" href="/work/">View all projects <Icon name="arrow" size={14} /></a>
+<section class="sec tone-dark" id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="mono sec-idx">02 — Selected work</span><h2>Some of my work, designed and shipped</h2></div>
+      <p>Payment rails, investing channels and platforms — each with a full write-up of the problem, the decisions and the trade-offs.</p>
     </div>
 
-    <ul class="grid" role="list">
-      {featured.map((p, i) => (
-        <li class="card project" data-reveal style={`transition-delay: ${i * 70}ms`}>
-          <div class="media"><ProjectArt variant={p.art} /></div>
-          <div class="body">
-            <p class="category">{p.category}</p>
-            <h3><a class="stretched" href={`/work/${p.slug}/`}>{p.title}</a></h3>
-            <p>{p.summary}</p>
-            <div class="foot">
-              <ul class="tags" role="list" aria-label="Technologies">
-                {p.tags.map((t) => <li>{t}</li>)}
-              </ul>
-              <span class="go" aria-hidden="true"><Icon name="arrow" size={16} /></span>
-            </div>
+    <div class="cards">
+      {workCards.map((c, i) => (
+        <a class:list={["card", { "card-wide": c.wide }]} href={c.href} {...(c.external ? { target: "_blank", rel: "noopener" } : {})}>
+          <div class="card-top">
+            <span class="label">{pad(i + 1)} · {c.label}</span>
+            {c.status ? (
+              <span class="pill"><span class:list={["dot", { "dot-run": c.status === "running" }]} />{c.meta}</span>
+            ) : (
+              <span class="label">{c.meta}</span>
+            )}
           </div>
-        </li>
+          {c.shot === "umba" && (
+            <div class="shot">
+              <Image src={umbaShot} widths={[400, 800]} sizes="(min-width: 900px) 380px, 90vw" alt="The public SACCO demo built by Umba Technologies" />
+            </div>
+          )}
+          <h3>{c.title}</h3>
+          <p>{c.text}</p>
+          <div class="tags">{c.tags.map((t) => <span class="tag">{t}</span>)}</div>
+          <span class="card-link">{c.cta} →{c.external && <span class="sr-only"> (opens in a new tab)</span>}</span>
+        </a>
       ))}
-    </ul>
+      <a class="card card-yours" href="#contact">
+        <span class="label">{pad(workCards.length + 1)} · Your project</span>
+        <h3>This space is for yours.</h3>
+        <span class="btn">Tell me about it <Icon name="up-right" /></span>
+      </a>
+    </div>
+    <p class="more">
+      There's more: hardening a core investment platform, NGO data collection and UNICEF workflow automation.
+      <a class="link-u" href="/work/">All case studies</a> · <a class="link-u" href={cvHref} download>Download CV</a>
+    </p>
   </div>
 </section>
-
-<style>
-  .section {
-    padding-block: var(--section-y);
-  }
-  .head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: end;
-    gap: var(--s-4);
-  }
-  .sub {
-    margin-top: var(--s-2);
-    color: var(--ink-2);
-    font-size: var(--text-sm);
-  }
-  .all {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--s-1);
-    font-size: var(--text-sm);
-    font-weight: 600;
-    color: var(--accent);
-    text-decoration: none;
-  }
-  .all:hover {
-    text-decoration: underline;
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-    gap: var(--s-5);
-    margin-top: var(--s-6);
-    padding: 0;
-    list-style: none;
-  }
-  .project {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
-  }
-  .project:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-lift);
-    border-color: color-mix(in srgb, var(--accent) 35%, var(--rule));
-  }
-  .media {
-    aspect-ratio: 8 / 3;
-    overflow: hidden;
-  }
-  .media :global(svg) {
-    transition: transform var(--dur-slow) var(--ease);
-  }
-  .project:hover .media :global(svg) {
-    transform: scale(1.04);
-  }
-  .body {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    padding: var(--s-5);
-  }
-  .body .category {
-    flex: none;
-    margin-top: 0;
-    font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-  h3 {
-    margin-top: var(--s-1);
-    font-size: var(--text-md);
-  }
-  .stretched {
-    text-decoration: none;
-  }
-  .stretched::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-  }
-  .stretched:focus-visible {
-    outline: none;
-  }
-  .project:has(.stretched:focus-visible) {
-    outline: 2px solid var(--focus);
-    outline-offset: 3px;
-  }
-  .body p {
-    margin-top: var(--s-2);
-    font-size: var(--text-sm);
-    color: var(--ink-2);
-    flex: 1;
-  }
-  .foot {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    gap: var(--s-3);
-    margin-top: var(--s-5);
-  }
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-2);
-    padding: 0;
-    list-style: none;
-  }
-  .tags li {
-    padding: 0.15rem 0.55rem;
-    border-radius: var(--radius-sm);
-    background: var(--surface-sunk);
-    border: 1px solid var(--rule);
-    font-size: var(--text-xs);
-    color: var(--ink-2);
-  }
-  .go {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    border: 1.5px solid var(--accent);
-    border-radius: 50%;
-    color: var(--accent);
-    transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
-  }
-  .project:hover .go {
-    background: var(--accent);
-    color: var(--accent-ink);
-  }
-</style>

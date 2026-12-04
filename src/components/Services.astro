@@ -1,0 +1,81 @@
+---
+const services = [
+  {
+    title: "Payment integrations",
+    sub: "Take money in and pay it out — safely, on every network.",
+    text: "Mobile money, bank APIs, direct debits and merchant collections. I build payment flows that never charge twice, never lose a callback, and keep working when a provider slows down.",
+    checks: ["MTN & Airtel mobile-money APIs", "Bank transfers & direct debits", "Idempotency, retries & reconciliation", "Settlement and fee reporting"],
+    tags: ["Spring Boot", "Kafka", "Resilience4j", "Redis"],
+    art: "flow",
+  },
+  {
+    title: "Backend platforms & APIs",
+    sub: "The core your apps, partners and staff run on.",
+    text: "From an investing platform to a multi-tenant SaaS product: clean APIs, secure sign-in with roles, event-driven services, and architecture written down so your team can keep growing it.",
+    checks: ["REST APIs & event-driven services", "Multi-tenant SaaS, isolated per customer", "Sign-in, roles & permissions (Keycloak)", "Migrating legacy systems without a big-bang cutover"],
+    tags: ["Java 25", "Spring Boot 4", "PostgreSQL", "Keycloak"],
+    art: "code",
+  },
+  {
+    title: "Cloud, DevOps & monitoring",
+    sub: "Ship often, roll back fast, hear about problems first.",
+    text: "CI/CD pipelines, containers, zero-downtime deploys and dashboards with alerts — so releases are routine and issues surface through alerts, not customer complaints.",
+    checks: ["CI/CD with tests & quality gates", "Docker, Kubernetes, GKE & Cloud Run", "Rolling deploys with automatic rollback", "Prometheus & Grafana dashboards and alerts"],
+    tags: ["GitLab CI", "Docker Swarm", "Kubernetes", "Grafana"],
+    art: "pipeline",
+  },
+] as const;
+const bars = [40, 55, 35, 70, 50, 62, 45, 80, 58, 66, 48, 74];
+---
+
+<section class="sec tone-light" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="mono sec-idx">01 — Services</span><h2>What you can hire me for</h2></div>
+      <p>Architecture, code and operations from one engineer, so the system you sign off on is the system that runs in production.</p>
+    </div>
+
+    {services.map((s) => (
+      <article class="svc reveal">
+        <div class="svc-body">
+          <h3>{s.title}</h3>
+          <p class="svc-sub">{s.sub}</p>
+          <p>{s.text}</p>
+          <ul class="checks">{s.checks.map((c) => <li>{c}</li>)}</ul>
+          <div class="tags">{s.tags.map((t) => <span class="tag">{t}</span>)}</div>
+        </div>
+        <div class="svc-art" aria-hidden="true">
+          {s.art === "flow" && (
+            <div class="mini-flow">
+              <div class="flow-step"><span class="n">01</span><div><b>Collect UGX 50,000</b><small>ref 7f3a…c21 · duplicate → 409</small></div><em>idempotent</em></div>
+              <div class="flow-step"><span class="n">02</span><div><b>MTN MoMo</b><small>breaker per tenant × product</small></div><em>isolated</em></div>
+              <div class="flow-step"><span class="n">03</span><div><b>Callback → outbox</b><small>persisted before publishing</small></div><em>durable</em></div>
+              <div class="flow-step"><span class="n">04</span><div><b>Ledger updated</b><small>reconciled against provider status</small></div><em class="em-ok">settled</em></div>
+            </div>
+          )}
+          {s.art === "code" && (
+            <pre class="code mini-code"><span class="c"># tenant resolved from the signed token</span>
+<span class="k">GET</span> <span class="t">/api/v1/portfolios/&#123;id&#125;</span>
+Authorization: Bearer eyJhbGciOi…
+
+<span class="k">200 OK</span>
+&#123;
+  <span class="t">"tenant"</span>: "acme-sacco",
+  <span class="t">"nav"</span>: 1.0842,
+  <span class="t">"currency"</span>: "UGX",
+  <span class="t">"updatedAt"</span>: "2026-12-04T09:00:00+03:00"
+&#125;</pre>
+          )}
+          {s.art === "pipeline" && (
+            <div class="pipeline">
+              <span class="mono muted">pipeline · main</span>
+              <div class="stages"><span class="st ok">build ✓</span><span class="st ok">test ✓</span><span class="st ok">sonar ✓</span><span class="st run">deploy ●</span></div>
+              <div class="pl-stat"><b>60 → 15</b><span>minutes per deploy after rebuilding the pipeline at Rexial</span></div>
+              <div class="bars">{bars.map((h) => <i style={`height:${h}%`} />)}</div>
+            </div>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

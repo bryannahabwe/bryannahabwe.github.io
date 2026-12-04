@@ -1,0 +1,36 @@
+---
+/** "Start a project" band + site footer. Ends every page. */
+import { profile, socials } from "../data/profile";
+
+const linkedin = socials.find((s) => s.label === "LinkedIn")!;
+const github = socials.find((s) => s.label === "GitHub")!;
+const x = socials.find((s) => s.label === "X")!;
+const year = new Date().getFullYear();
+---
+
+<footer class="contact tone-dark" id="contact">
+  <div class="wrap">
+    <span class="mono sec-idx">Start a project</span>
+    <h2>Got a system to build? <span class="serif">Let's talk.</span></h2>
+    <div class="channels">
+      <a class="channel" href={`mailto:${profile.email}`}><span class="label">Email me</span><b>{profile.email}</b><small>Best for a project brief</small></a>
+      <a class="channel" href={linkedin.href} target="_blank" rel="me noopener"><span class="label">LinkedIn</span><b>in/{linkedin.handle}</b><small>Message me directly</small></a>
+      <a class="channel" href={github.href} target="_blank" rel="me noopener"><span class="label">GitHub</span><b>{github.handle}</b><small>See how I write code</small></a>
+    </div>
+    <dl class="facts facts-3">
+      <div><dt>Based in</dt><dd>{profile.location}</dd></div>
+      <div><dt>Time zone</dt><dd>EAT (UTC+3)</dd></div>
+      <div><dt>Works with</dt><dd>Teams worldwide, remote</dd></div>
+    </dl>
+    <div class="foot">
+      <span>© {year} {profile.name} · {profile.location}</span>
+      <nav aria-label="Footer">
+        <a class="link-u" href="/work/">Case studies</a>
+        <a class="link-u" href="/insights/keycloak-style-provider-spi/">Writing</a>
+        <a class="link-u" href={github.href} target="_blank" rel="me noopener">GitHub</a>
+        <a class="link-u" href={linkedin.href} target="_blank" rel="me noopener">LinkedIn</a>
+        <a class="link-u" href={x.href} target="_blank" rel="me noopener">X</a>
+      </nav>
+    </div>
+  </div>
+</footer>

@@ -1,44 +1,67 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
-import About from "../components/About.astro";
-import Expertise from "../components/Expertise.astro";
-import Experience from "../components/Experience.astro";
+import Services from "../components/Services.astro";
 import Work from "../components/Work.astro";
-import HowIBuild from "../components/HowIBuild.astro";
-import ApproachInsights from "../components/ApproachInsights.astro";
+import Icon from "../components/Icon.astro";
+import { profile, cvHref } from "../data/profile";
+
+const steps = [
+  { title: "Talk it through", text: "A short call about what you're building and who it's for. You get scope, timeline and a quote in writing." },
+  { title: "Design the system", text: "Architecture, data model and API contract written down first, so changes happen while they're still cheap." },
+  { title: "Build in the open", text: "Weekly demos on a staging link, with tests and CI from day one. You always know what's done." },
+  { title: "Launch & support", text: "Zero-downtime deploys, monitoring and alerts set up properly — and I stay around for fixes and new features." },
+];
+const stats = [
+  { figure: "8+", text: "years building backend and payment systems" },
+  { figure: ">90%", text: "of XENO client deposits through my mobile-money integrations" },
+  { figure: "200k+", text: "monthly visitors on the USSD channel I built" },
+  { figure: "3+", text: "junior developers mentored through code review" },
+];
 ---
 
 <BaseLayout>
   <Hero />
-  <About />
-  <section class="split" aria-label="Skills and experience">
-    <div class="container grid">
-      <Expertise />
-      <Experience />
+  <Services />
+  <Work />
+
+  <section class="sec tone-light tone-sunk" id="process">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><span class="mono sec-idx">03 — Process</span><h2>How we'd work together</h2></div>
+        <p>No disappearing for two months. You see progress every week and always know what's next.</p>
+      </div>
+      <ol class="rules rules-4" role="list">
+        {steps.map((s, i) => (
+          <li class="rule"><span class="mono">{String(i + 1).padStart(2, "0")}</span><h3>{s.title}</h3><p>{s.text}</p></li>
+        ))}
+      </ol>
+      <a class="btn btn-accent" href="#contact" style="margin-top:2.5rem">Book a first call <Icon name="right" /></a>
     </div>
   </section>
-  <Work />
-  <HowIBuild />
-  <ApproachInsights />
-</BaseLayout>
 
-<style>
-  .split {
-    padding-block: var(--s-4) var(--s-6);
-  }
-  .grid {
-    display: grid;
-    gap: var(--s-7);
-  }
-  @media (min-width: 1024px) {
-    .grid {
-      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-      gap: var(--s-7);
-    }
-    .grid > :global(#experience) {
-      padding-left: var(--s-7);
-      border-left: 1px solid var(--rule);
-    }
-  }
-</style>
+  <section class="sec tone-light about-sec" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <h2 class="mono sec-idx" id="about-title">04 — About</h2>
+      <p class="about-lead reveal">
+        I'm Brian. Since {profile.since} I've built the systems behind deposits, savings and payments in East Africa —
+        mobile-money rails, a USSD investing channel and platforms for the African Union. I care about the parts users
+        never see: payments that can't double-charge, callbacks that survive outages, and alerts that fire before
+        customers notice.
+      </p>
+      <div class="stats">
+        {stats.map((s) => <div class="metric"><b>{s.figure}</b><span>{s.text}</span></div>)}
+      </div>
+      <dl class="facts">
+        <div><dt>Now</dt><dd>{profile.company.title}, {profile.company.name}<br />{profile.currentTitle}, {profile.employer.name}</dd></div>
+        <div><dt>Clients</dt><dd>African Union, Rexial, UNICEF Uganda</dd></div>
+        <div><dt>Education</dt><dd>BSc Software Engineering, Makerere University</dd></div>
+        <div><dt>Languages</dt><dd>{profile.languages.join(", ")}</dd></div>
+      </dl>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="/about/">More about me <Icon name="right" /></a>
+        <a class="btn btn-ghost" href={cvHref} download>Download full CV <Icon name="download" /></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

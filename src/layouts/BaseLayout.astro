@@ -1,12 +1,11 @@
 ---
 import "../styles/global.css";
 import SiteHeader from "../components/SiteHeader.astro";
-import SiteFooter from "../components/SiteFooter.astro";
+import Contact from "../components/Contact.astro";
 import { profile, profiles } from "../data/profile";
 import portrait from "../assets/portrait.jpg";
 import { getImage } from "astro:assets";
-import bodyLatin from "@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url";
-import manropeLatin from "@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url";
+import interTightLatin from "@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url";
 
 interface Props {
   title?: string;
@@ -86,16 +85,14 @@ const graph = {
     <meta name="author" content={profile.name} />
     {profile.googleSiteVerification && <meta name="google-site-verification" content={profile.googleSiteVerification} />}
     <link rel="canonical" href={canonical} />
-    <link rel="preload" href={bodyLatin} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={manropeLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interTightLatin} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#071226" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#071226" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#2D2B28" />
 
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={profile.name} />
@@ -109,25 +106,18 @@ const graph = {
 
     <script type="application/ld+json" set:html={JSON.stringify(graph)} />
 
-    <!-- Theme + JS flags before paint, so there is no flash of the wrong theme. -->
-    <script is:inline>
-      (function () {
-        var d = document.documentElement;
-        d.classList.add("js");
-        try {
-          var t = localStorage.getItem("theme");
-          if (t === "light" || t === "dark") d.dataset.theme = t;
-        } catch (e) {}
-      })();
-    </script>
+    <!-- Flag JS before paint so scroll reveals never hide content when scripts fail. -->
+    <script is:inline>document.documentElement.classList.add("js");</script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <SiteHeader />
-    <main id="main" tabindex="-1">
-      <slot />
-    </main>
-    <SiteFooter />
+    <div class="site">
+      <a class="skip" href="#main">Skip to content</a>
+      <SiteHeader />
+      <main id="main" tabindex="-1">
+        <slot />
+      </main>
+      <Contact />
+    </div>
 
     <script>
       import "../scripts/site";

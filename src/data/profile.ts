@@ -47,14 +47,14 @@ export const socials = [
 ] as const;
 
 export const nav = [
-  { label: "Home", href: "/#top" },
-  { label: "About", href: "/#about" },
-  { label: "Skills", href: "/#skills" },
-  { label: "Experience", href: "/#experience" },
-  { label: "Projects", href: "/#projects" },
-  { label: "Insights", href: "/#insights" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Services", href: "/#services" },
+  { label: "Work", href: "/#work" },
+  { label: "Process", href: "/#process" },
+  { label: "About", href: "/about/" },
 ] as const;
+
+/** Public CV (no phone number). Source: design/cv/nahabwe-brian-cv.html. */
+export const cvHref = "/cv/nahabwe-brian-cv.pdf";
 
 export const education = [
   {

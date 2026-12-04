@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Redesign — Visual Direction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ───────────────────────── TOKENS ───────────────────────── */
+:root{
+  --paper:#F5F3EE; --surface:#FFFFFF; --sunk:#ECE9E1;
+  --ink:#121210; --ink-2:#45443F; --ink-3:#6B6A63;
+  --rule:#DDD9CF; --rule-strong:#BDB8AB;
+  --accent:#FF5A1F; --accent-text:#B83A0C; --accent-soft:#FFE7DC; --on-accent:#121210;
+  --ok:#17663F; --deep:#3A3732; --on-deep:#F5F3EE;
+  --shadow:0 1px 0 rgb(18 18 16/.04),0 12px 32px -18px rgb(18 18 16/.25);
+  --f-display:"Inter Tight",system-ui,sans-serif;
+  --f-body:"Inter Tight",system-ui,sans-serif;
+  --f-serif:"Instrument Serif",Georgia,serif;
+  --f-mono:"JetBrains Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --max:76rem; --gutter:clamp(1rem,.5rem + 2.5vw,2.5rem);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#2D2B28; --surface:#37342F; --sunk:#322F2B;
+  --ink:#F2F0EA; --ink-2:#C6C4BC; --ink-3:#AEA99F;
+  --rule:#48443E; --rule-strong:#5C574F;
+  --accent:#FF7A47; --accent-text:#FF9A70; --accent-soft:#48362E; --on-accent:#1F1D1A;
+  --ok:#5CCB93; --deep:#3D3A35; --on-deep:#F2F0EA;
+  --shadow:0 1px 0 rgb(0 0 0/.2),0 16px 40px -20px rgb(0 0 0/.5); color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --paper:#2D2B28; --surface:#37342F; --sunk:#322F2B;
+  --ink:#F2F0EA; --ink-2:#C6C4BC; --ink-3:#AEA99F;
+  --rule:#48443E; --rule-strong:#5C574F;
+  --accent:#FF7A47; --accent-text:#FF9A70; --accent-soft:#48362E; --on-accent:#1F1D1A;
+  --ok:#5CCB93; --deep:#3D3A35; --on-deep:#F2F0EA;
+  --shadow:0 1px 0 rgb(0 0 0/.2),0 16px 40px -20px rgb(0 0 0/.5); color-scheme:dark;}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 1rem/1.6 var(--f-body);transition:background .3s,color .3s;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
+.mono{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.04em;text-transform:uppercase}
+.serif{font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.muted{color:var(--ink-3)}
+
+/* ───────────────────────── DESIGN BOARD ───────────────────────── */
+.board{border-bottom:1px solid var(--rule)}
+.board-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:1.25rem;border-bottom:1px solid var(--rule)}
+.board h1{font:600 clamp(2rem,1.2rem + 3vw,3.5rem)/1.02 var(--f-display);letter-spacing:-.035em;max-width:18ch}
+.board-intro{display:grid;gap:2rem;padding-block:3rem 2.5rem}
+@media(min-width:900px){.board-intro{grid-template-columns:1.2fr 1fr;align-items:end}}
+.board-intro p{color:var(--ink-2);max-width:56ch}
+.toggle{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--rule-strong);background:var(--surface);color:var(--ink);border-radius:999px;padding:.55rem .9rem;font:500 .8125rem var(--f-body);cursor:pointer;min-height:40px}
+.toggle:hover{border-color:var(--ink)}
+.spec{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:14px;overflow:hidden;margin-bottom:3rem}
+@media(min-width:900px){.spec{grid-template-columns:repeat(12,1fr)}}
+.cell{background:var(--surface);padding:1.5rem}
+.cell h3{margin-bottom:1.1rem}
+.c-4{grid-column:span 4}.c-5{grid-column:span 5}.c-7{grid-column:span 7}.c-8{grid-column:span 8}.c-12{grid-column:span 12}
+@media(max-width:899px){.cell{grid-column:auto!important}}
+.principles{display:grid;gap:1.25rem;counter-reset:p}
+@media(min-width:700px){.principles{grid-template-columns:repeat(3,1fr)}}
+.principles li{list-style:none;counter-increment:p}
+.principles li::before{content:"0" counter(p);font:500 .75rem var(--f-mono);color:var(--accent-text);display:block;margin-bottom:.5rem}
+.principles b{font:600 1.125rem/1.25 var(--f-display);letter-spacing:-.01em;display:block;margin-bottom:.35rem}
+.principles span{color:var(--ink-2);font-size:.9375rem}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.75rem}
+.sw{border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--surface)}
+.sw i{display:block;height:64px}
+.sw div{padding:.5rem .6rem;font:500 .6875rem/1.4 var(--f-mono)}
+.sw div b{display:block;font:600 .75rem var(--f-body);text-transform:none;letter-spacing:0;margin-bottom:.1rem}
+.type-row{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;align-items:baseline;padding-block:.8rem;border-top:1px solid var(--rule)}
+.type-row:first-of-type{border-top:0}
+.comp{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-bottom:1rem}
+
+/* ───────────────────────── SHARED COMPONENTS ───────────────────────── */
+.btn{display:inline-flex;align-items:center;gap:.55rem;min-height:48px;padding:.75rem 1.25rem;border-radius:999px;font:600 .9375rem var(--f-body);cursor:pointer;border:1px solid transparent;transition:transform .2s var(--ease),background .2s,border-color .2s}
+.btn svg{width:16px;height:16px;transition:transform .2s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--accent);color:var(--on-accent)}
+.btn-ghost{border-color:var(--rule-strong);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink)}
+.tag{display:inline-flex;align-items:center;font:500 .75rem var(--f-mono);padding:.3rem .6rem;border:1px solid var(--rule-strong);border-radius:6px;color:var(--ink-2)}
+.pill{display:inline-flex;align-items:center;gap:.5rem;font:500 .75rem var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 20%,transparent)}
+.link-u{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .25s var(--ease)}
+.link-u:hover{background-size:100% 1px}
+
+/* ───────────────────────── SITE MOCKUP ───────────────────────── */
+.frame-label{display:flex;justify-content:space-between;align-items:center;padding-block:2.5rem 1rem}
+.browser{border:1px solid var(--rule-strong);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);background:var(--paper)}
+.chrome{display:flex;align-items:center;gap:.4rem;padding:.7rem 1rem;border-bottom:1px solid var(--rule);background:var(--sunk)}
+.chrome i{width:11px;height:11px;border-radius:50%;background:var(--rule-strong)}
+.chrome span{margin-left:1rem;font:500 .75rem var(--f-mono);color:var(--ink-3);background:var(--surface);padding:.25rem .8rem;border-radius:6px;border:1px solid var(--rule)}
+
+.site{container-type:inline-size}
+/* header */
+.s-head{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
+.s-head .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:1.5rem}
+.brand{display:flex;align-items:center;gap:.7rem;min-height:44px;font:600 1rem var(--f-display);letter-spacing:-.01em}
+.mark{width:34px;height:34px;border-radius:8px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:600 .8125rem var(--f-mono)}
+.s-nav{display:none;gap:1.25rem;font:500 .9rem var(--f-body);color:var(--ink-2)}
+.s-nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.35rem}
+.s-nav a:hover{color:var(--ink)}
+.s-nav a[aria-current]{color:var(--ink)}
+.s-head-r{display:flex;align-items:center;gap:1rem}
+.clock{display:none}
+@container (min-width:860px){.s-nav{display:flex}.clock{display:inline-flex}}
+.menu-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule-strong);display:grid;place-items:center;background:none;color:var(--ink)}
+@container (min-width:860px){.menu-btn{display:none}}
+.s-head .btn{min-height:40px;padding:.5rem 1rem;font-size:.875rem;display:none}
+@container (min-width:560px){.s-head .btn{display:inline-flex}}
+
+/* hero */
+.hero{padding-block:clamp(3rem,6cqi,6rem) clamp(2.5rem,5cqi,5rem);position:relative}
+.hero-grid{display:grid;gap:3rem;align-items:end}
+@container (min-width:960px){.hero-grid{grid-template-columns:1.35fr 1fr}}
+.hero h1{font:600 clamp(2.75rem,7.2cqi,6.25rem)/.95 var(--f-display);letter-spacing:-.045em;margin-block:1.5rem 1.75rem}
+.hero h1 .serif{font-size:1.08em;letter-spacing:-.02em;color:var(--accent-text)}
+.hero-bio{font-size:clamp(1.0625rem,1.6cqi,1.25rem);line-height:1.55;color:var(--ink-2);max-width:40ch;margin-bottom:2rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.75rem}
+.portrait-card{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:
+  radial-gradient(120% 80% at 70% 0%,color-mix(in srgb,var(--accent) 38%,transparent),transparent 60%),
+  var(--deep);max-width:460px;justify-self:end;width:100%}
+.portrait-card::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--grid-c) 1px,transparent 1px),linear-gradient(90deg,var(--grid-c) 1px,transparent 1px);background-size:32px 32px;--grid-c:rgb(255 255 255/.06);pointer-events:none}
+.portrait-card img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:96%;width:auto;max-width:none;filter:grayscale(1) contrast(1.05);z-index:1}
+.receipt{position:absolute;left:-1px;bottom:1.25rem;z-index:2;background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:12px;padding:1rem 1.1rem;width:min(300px,82%);box-shadow:var(--shadow);font:400 .75rem/1.7 var(--f-mono);margin-left:1.25rem}
+.receipt .r-head{display:flex;justify-content:space-between;border-bottom:1px dashed var(--rule-strong);padding-bottom:.5rem;margin-bottom:.5rem;font-weight:500}
+.receipt .r-row{display:flex;justify-content:space-between;gap:1rem}
+.receipt .ok{color:var(--ok)}
+.receipt .r-foot{border-top:1px dashed var(--rule-strong);margin-top:.5rem;padding-top:.5rem;display:flex;justify-content:space-between;font-weight:500}
+.portrait-tag{position:absolute;top:1rem;right:1rem;z-index:2;color:#fff;font:500 .6875rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;background:rgb(255 255 255/.1);border:1px solid rgb(255 255 255/.2);padding:.35rem .6rem;border-radius:999px;backdrop-filter:blur(6px)}
+
+/* ledger metrics */
+.ledger{border-block:1px solid var(--ink)}
+.ledger .wrap{display:grid;grid-template-columns:repeat(2,1fr)}
+@container (min-width:900px){.ledger .wrap{grid-template-columns:repeat(5,1fr)}}
+.metric{padding:1.5rem 1.25rem 1.5rem 0;border-right:1px solid var(--rule)}
+.metric:last-child{border-right:0}
+@container (min-width:900px){.metric+.metric{padding-left:1.25rem}}
+.metric b{display:block;font:600 clamp(1.75rem,3.2cqi,2.5rem)/1 var(--f-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-bottom:.5rem}
+.metric span{font-size:.8125rem;line-height:1.4;color:var(--ink-2);display:block;max-width:22ch}
+
+/* section heads */
+.sec{padding-block:clamp(4rem,8cqi,7rem)}
+.sec-head{display:grid;gap:1rem;margin-bottom:3rem}
+@container (min-width:900px){.sec-head{grid-template-columns:1fr 2fr;align-items:end}}
+.sec-head h2{font:600 clamp(2rem,4.4cqi,3.5rem)/1 var(--f-display);letter-spacing:-.035em}
+.sec-head p{color:var(--ink-2);max-width:52ch;justify-self:end}
+.sec-idx{color:var(--accent-text)}
+
+/* featured case study */
+.feature{display:grid;gap:0;border:1px solid var(--rule);border-radius:18px;overflow:hidden;background:var(--surface);margin-bottom:1.5rem;transition:border-color .25s,box-shadow .25s}
+.feature:hover{border-color:var(--rule-strong);box-shadow:var(--shadow)}
+@container (min-width:960px){.feature{grid-template-columns:1fr 1.15fr}}
+.feature-body{padding:clamp(1.5rem,3cqi,2.5rem);display:flex;flex-direction:column;gap:1.25rem}
+.feature h3{font:600 clamp(1.6rem,2.8cqi,2.25rem)/1.08 var(--f-display);letter-spacing:-.025em}
+.feature p{color:var(--ink-2)}
+.feature .tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto}
+.flow{background:var(--sunk);padding:clamp(1.5rem,3cqi,2.5rem);border-left:1px solid var(--rule);display:flex;flex-direction:column;gap:.5rem;justify-content:center}
+.flow-step{display:grid;grid-template-columns:2rem 1fr auto;gap:.75rem;align-items:center;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:.7rem .9rem;position:relative}
+.flow-step+.flow-step::before{content:"";position:absolute;left:1.85rem;top:-.55rem;height:.55rem;border-left:1px dashed var(--rule-strong)}
+.flow-step .n{font:500 .75rem var(--f-mono);color:var(--ink-3)}
+.flow-step b{font:600 .875rem var(--f-body)}
+.flow-step small{display:block;font-size:.8125rem;color:var(--ink-3);line-height:1.35}
+.flow-step em{font:500 .75rem var(--f-mono);font-style:normal;text-transform:uppercase;letter-spacing:.05em;padding:.2rem .45rem;border-radius:4px;background:var(--accent-soft);color:var(--accent-text)}
+
+/* work index list */
+.index{border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:2.5rem 1fr auto;gap:1rem;align-items:center;padding-block:1.4rem;border-bottom:1px solid var(--rule);transition:padding .25s var(--ease),background .25s}
+@container (min-width:900px){.row{grid-template-columns:3.5rem 1.6fr 1fr 8rem 2.5rem}}
+.row .n{font:500 .8125rem var(--f-mono);color:var(--ink-3)}
+.row h4{font:600 clamp(1.125rem,1.8cqi,1.5rem)/1.2 var(--f-display);letter-spacing:-.015em}
+.row .k,.row .y{display:none;font-size:.875rem;color:var(--ink-2)}
+.row .y{font-family:var(--f-mono);font-size:.8125rem}
+@container (min-width:900px){.row .k,.row .y{display:block}}
+.arrow{width:40px;height:40px;border-radius:50%;border:1px solid var(--rule-strong);display:grid;place-items:center;transition:all .25s var(--ease)}
+.arrow svg{width:16px;height:16px}
+.row:hover{padding-inline:1rem;background:var(--surface)}
+.row:hover .arrow{background:var(--accent);border-color:var(--accent);color:var(--on-accent);transform:rotate(-45deg)}
+
+/* experience ledger table */
+.xp{border-top:1px solid var(--ink)}
+.xp-row{display:grid;gap:.5rem 2rem;padding-block:1.75rem;border-bottom:1px solid var(--rule)}
+@container (min-width:900px){.xp-row{grid-template-columns:11rem 1fr 1.3fr}}
+.xp-row .when{font:500 .8125rem var(--f-mono);color:var(--ink-3);padding-top:.3rem}
+.xp-row h4{font:600 1.375rem/1.2 var(--f-display);letter-spacing:-.02em}
+.xp-row .role{color:var(--ink-2);font-size:.9375rem}
+.xp-row .kind{font:500 .75rem var(--f-mono);text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--rule-strong);border-radius:4px;padding:.15rem .4rem;margin-left:.5rem;vertical-align:middle;color:var(--ink-3)}
+.xp-row p{color:var(--ink-2);font-size:.9375rem;margin-bottom:.75rem}
+.xp-row .tags{display:flex;flex-wrap:wrap;gap:.35rem}
+
+/* principles band (inverted) */
+.band{background:var(--deep);color:var(--on-deep)}
+.band .sec-head p{color:color-mix(in srgb,var(--on-deep) 72%,transparent)}
+.band .sec-idx{color:var(--accent)}
+.rules{display:grid;gap:1px;background:var(--rule);border-block:1px solid var(--ink)}
+@container (min-width:900px){.rules{grid-template-columns:repeat(3,1fr)}}
+.rule{background:var(--sunk);padding:2rem 2rem 2rem 0}
+@container (min-width:900px){.rule+.rule{padding-left:2rem}}
+.rule .mono{color:var(--accent-text)}
+.rule h3,.rule h4{font:600 1.5rem/1.15 var(--f-display);letter-spacing:-.02em;margin-block:1rem .75rem}
+.rule p{color:var(--ink-2);font-size:.9375rem}
+
+/* writing + contact */
+.two{display:grid;gap:1.5rem}
+@container (min-width:900px){.two{grid-template-columns:1fr 1fr}}
+.article{border:1px solid var(--rule);border-radius:18px;padding:2rem;background:var(--surface);display:flex;flex-direction:column;gap:1rem;min-height:300px;transition:border-color .25s,transform .25s var(--ease)}
+.article:hover{border-color:var(--ink);transform:translateY(-2px)}
+.article h3{font:600 1.625rem/1.15 var(--f-display);letter-spacing:-.02em}
+.article p{color:var(--ink-2)}
+.article .meta{margin-top:auto;display:flex;justify-content:space-between;align-items:center}
+.code{background:var(--sunk);border:1px solid var(--rule);border-radius:18px;padding:2rem;font:400 .8125rem/1.8 var(--f-mono);color:var(--ink-2);overflow:auto}
+.code .c{color:var(--ink-3)} .code .k{color:var(--accent-text)} .code .t{color:var(--ink);font-weight:500}
+
+.contact{padding-block:clamp(4rem,9cqi,8rem) 2rem;border-top:1px solid var(--rule)}
+.contact h2{font:600 clamp(3rem,9cqi,8rem)/.92 var(--f-display);letter-spacing:-.05em;margin-block:1.5rem 2.5rem}
+.contact h2 .serif{color:var(--accent-text)}
+.mail{display:inline-flex;align-items:center;gap:1rem;font:500 clamp(1.25rem,2.6cqi,2rem) var(--f-display);letter-spacing:-.02em;border-bottom:2px solid var(--ink);padding-bottom:.35rem}
+.mail:hover{color:var(--accent-text);border-color:var(--accent)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:5rem;padding-top:1.5rem;border-top:1px solid var(--rule);font-size:.875rem;color:var(--ink-3)}
+.foot nav{display:flex;gap:1.5rem}
+.foot a{display:inline-flex;align-items:center;min-height:44px}
+.foot a:hover{color:var(--ink)}
+
+/* ── v2 content sections ── */
+.hero-name{font:600 clamp(1.25rem,2cqi,1.5rem)/1.2 var(--f-display);letter-spacing:-.02em;margin-bottom:.35rem}
+.hero h1{font-size:clamp(2.5rem,6.4cqi,5.5rem)}
+.socials{display:flex;gap:1.5rem;list-style:none;margin-bottom:1.25rem;font:500 .8125rem var(--f-body);color:var(--ink-3)}
+.socials a{display:inline-flex;align-items:center;min-height:44px}
+.socials a:hover{color:var(--ink)}
+.badge{position:absolute;top:1rem;right:1rem;z-index:3;width:104px;height:104px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center}
+.badge svg[viewBox="0 0 100 100"]{position:absolute;inset:0;width:100%;height:100%;font:600 8.6px var(--f-mono);letter-spacing:.12em;fill:currentColor}
+@media (prefers-reduced-motion:no-preference){.badge svg[viewBox="0 0 100 100"]{animation:spin 18s linear infinite}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge span{width:36px;height:36px;border-radius:50%;background:var(--on-accent);color:var(--accent);display:grid;place-items:center;transition:transform .25s var(--ease)}
+.badge span svg{width:16px;height:16px}
+.badge:hover span{transform:rotate(45deg)}
+.trusted{border-block:1px solid var(--ink);padding-block:1.25rem;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);gap:.9rem}
+.trusted-label{text-align:center}
+.marquee{mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marquee-track{display:flex;gap:3.5rem;width:max-content;font:600 clamp(1.125rem,2cqi,1.5rem) var(--f-display);letter-spacing:-.02em;color:var(--ink-2)}
+@media (prefers-reduced-motion:no-preference){.marquee-track{animation:marq 32s linear infinite}}
+@keyframes marq{to{transform:translateX(-50%)}}
+.svc{display:grid;border:1px solid var(--rule);border-radius:18px;overflow:hidden;background:var(--surface);margin-bottom:1.25rem}
+@container (min-width:960px){.svc{grid-template-columns:1fr 1fr}}
+.svc-body{padding:clamp(1.5rem,3cqi,2.75rem);display:flex;flex-direction:column;gap:1rem}
+.svc h3{font:600 clamp(2rem,4cqi,3.25rem)/1 var(--f-display);letter-spacing:-.035em}
+.svc-sub{font:500 1.125rem/1.35 var(--f-display);color:var(--ink)!important}
+.svc p{color:var(--ink-2)}
+.checks{list-style:none;display:grid;gap:.45rem;font-size:.9375rem}
+@container (min-width:600px){.checks{grid-template-columns:1fr 1fr}}
+.checks li{display:flex;gap:.55rem;align-items:baseline}
+.checks li::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--accent);transform:translateY(-1px)}
+.svc .tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;padding-top:.5rem}
+.svc-art{background:var(--sunk);border-left:1px solid var(--rule);padding:clamp(1.5rem,3cqi,2.75rem);display:grid;place-items:center;background-image:radial-gradient(var(--rule-strong) 1px,transparent 1px);background-size:18px 18px}
+.mini-flow{display:flex;flex-direction:column;gap:.55rem;width:100%;max-width:420px}
+.em-ok{background:color-mix(in srgb,var(--ok) 16%,transparent)!important;color:var(--ok)!important}
+.mini-code{width:100%;max-width:440px;background:var(--surface);margin:0}
+.pipeline{width:100%;max-width:420px;background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:1.5rem;display:grid;gap:1.1rem}
+.stages{display:flex;flex-wrap:wrap;gap:.4rem}
+.st{font:500 .75rem var(--f-mono);padding:.35rem .6rem;border-radius:6px;border:1px solid var(--rule)}
+.st.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.st.run{color:var(--accent-text);background:var(--accent-soft)}
+.pl-stat b{display:block;font:600 2.25rem/1 var(--f-display);letter-spacing:-.03em;margin-bottom:.35rem}
+.pl-stat span{font-size:.8125rem;color:var(--ink-2)}
+.bars{display:flex;align-items:flex-end;gap:5px;height:64px}
+.bars i{flex:1;background:color-mix(in srgb,var(--ink) 18%,transparent);border-radius:3px 3px 0 0}
+.bars i:last-child{background:var(--accent)}
+.cards{display:grid;gap:1.25rem}
+@container (min-width:900px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{display:flex;flex-direction:column;gap:.9rem;border:1px solid var(--rule);border-radius:18px;padding:1.75rem;background:var(--surface);min-height:320px;transition:border-color .25s,transform .25s var(--ease),box-shadow .25s}
+.card:hover{border-color:var(--ink);transform:translateY(-3px);box-shadow:var(--shadow)}
+.card-top{display:flex;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.card h3{font:600 1.5rem/1.12 var(--f-display);letter-spacing:-.02em}
+.card p{color:var(--ink-2);font-size:.9375rem}
+.card .tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:auto}
+.card-link{font:600 .875rem var(--f-body);color:var(--accent-text)}
+@container (min-width:900px){.card-wide{grid-column:span 2}.card-wide h3{font-size:2.25rem}}
+.card-yours{background:var(--deep);color:var(--on-deep);border-color:var(--deep);justify-content:space-between}
+.card-yours .mono{color:var(--accent)}
+.card-yours h3{font-size:2rem}
+.card-yours .serif{color:var(--accent)}
+.card-yours .btn-primary{background:var(--accent);color:var(--on-accent)}
+.dot-run{background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 20%,transparent)}
+.more{margin-top:2rem;color:var(--ink-2);text-align:center}
+.more a{color:var(--ink);font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+.rules-4{grid-template-columns:1fr}
+@container (min-width:900px){.rules-4{grid-template-columns:repeat(4,1fr)}}
+.rules-4 .rule .mono{font-size:1rem}
+.btn-accent{background:var(--accent);color:var(--on-accent)}
+.btn-accent:hover{background:var(--ink);color:var(--paper)}
+.about-lead{font:500 clamp(1.5rem,3cqi,2.375rem)/1.25 var(--f-display);letter-spacing:-.025em;margin-block:1.25rem 3rem;max-width:30ch;max-width:none}
+.about-lead .serif{color:var(--accent-text)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);border-block:1px solid var(--ink);margin-bottom:2.5rem}
+@container (min-width:900px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stats .metric+.metric{padding-left:1.25rem}
+.facts{display:grid;gap:1.5rem;margin-bottom:2.5rem}
+@container (min-width:700px){.facts{grid-template-columns:repeat(4,1fr)}.facts-3{grid-template-columns:repeat(3,1fr)}}
+.facts dt{color:var(--accent-text);margin-bottom:.4rem}
+.facts dd{color:var(--ink-2);font-size:.9375rem;line-height:1.5}
+.channels{display:grid;gap:1rem;margin-bottom:3rem}
+@container (min-width:900px){.channels{grid-template-columns:1.4fr 1fr 1fr}}
+.channel{border:1px solid var(--rule);border-radius:16px;padding:1.5rem;background:var(--surface);display:grid;gap:.4rem;transition:border-color .25s,background .25s}
+.channel b{font:600 clamp(1.125rem,2cqi,1.375rem) var(--f-display);letter-spacing:-.02em;word-break:break-word}
+.channel small{color:var(--ink-3);font-size:.8125rem}
+.channel:hover{border-color:var(--accent);background:var(--accent-soft)}
+.channel:first-child{background:var(--deep);color:var(--on-deep);border-color:var(--deep)}
+.channel:first-child .muted,.channel:first-child small{color:color-mix(in srgb,var(--on-deep) 70%,transparent)}
+.channel:first-child:hover{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.contact h2{font-size:clamp(2.75rem,8cqi,7rem)}
+
+
+/* ── mixed tones: sections re-declare tokens; dark theme makes the whole site slate ── */
+.tone-dark{
+  --paper:#2D2B28; --surface:#37342F; --sunk:#322F2B;
+  --ink:#F2F0EA; --ink-2:#C6C4BC; --ink-3:#AEA99F;
+  --rule:#48443E; --rule-strong:#5C574F;
+  --accent:#FF7A47; --accent-text:#FF9A70; --accent-soft:#48362E; --on-accent:#1F1D1A;
+  --ok:#5CCB93; --deep:#FF7A47; --on-deep:#1F1D1A;
+  --shadow:0 1px 0 rgb(0 0 0/.2),0 16px 40px -20px rgb(0 0 0/.5);
+  background:var(--paper); color:var(--ink); color-scheme:dark;
+}
+.tone-light{
+  --paper:#F5F3EE; --surface:#FFFFFF; --sunk:#ECE9E1;
+  --ink:#121210; --ink-2:#45443F; --ink-3:#6B6A63;
+  --rule:#DDD9CF; --rule-strong:#BDB8AB;
+  --accent:#FF5A1F; --accent-text:#B83A0C; --accent-soft:#FFE7DC; --on-accent:#121210;
+  --ok:#17663F; --deep:#3A3732; --on-deep:#F5F3EE;
+  --shadow:0 1px 0 rgb(18 18 16/.04),0 12px 32px -18px rgb(18 18 16/.25);
+  background:var(--paper); color:var(--ink); color-scheme:light;
+}
+.tone-sunk{background:var(--sunk)}
+.tone-sunk .rule{background:var(--sunk)}
+.s-head.tone-dark{background:color-mix(in srgb,#2D2B28 90%,transparent)}
+.tone-dark .portrait-card{background:radial-gradient(120% 80% at 70% 0%,color-mix(in srgb,var(--accent) 38%,transparent),transparent 60%),#252320}
+.tone-dark .card-yours .mono,.tone-dark .card-yours .serif{color:var(--on-accent)}
+.tone-dark .card-yours .btn-primary{background:var(--on-accent);color:var(--accent)}
+
+
+/* ── review fixes ── */
+.skip{position:absolute;left:1rem;top:-100px;z-index:50;background:var(--accent);color:#121210;padding:.75rem 1rem;border-radius:8px;font-weight:600}
+.skip:focus{top:1rem}
+.site{position:relative}
+.s-head .cv-btn{border-color:var(--rule-strong);color:var(--ink)}
+.mnav{display:grid;gap:.25rem;padding:.5rem var(--gutter) 1.5rem;border-top:1px solid var(--rule)}
+.mnav[hidden]{display:none}
+.mnav>a{display:flex;align-items:center;min-height:52px;font:600 1.375rem var(--f-display);letter-spacing:-.02em;border-bottom:1px solid var(--rule)}
+.mnav-cta{display:flex;flex-wrap:wrap;gap:.75rem;padding-top:1rem}
+.s-head .mnav .btn{display:inline-flex;min-height:48px;padding:.75rem 1.25rem;font-size:.9375rem}
+@container (min-width:860px){.mnav{display:none!important}}
+.about-sec{border-top:1px solid var(--rule)}
+.quote{display:grid;gap:1.5rem;margin-top:3.5rem;padding:2rem;border:1px dashed var(--rule-strong);border-radius:18px;background:var(--surface);position:relative}
+@container (min-width:900px){.quote{grid-template-columns:1fr 18rem;align-items:end}}
+.quote blockquote{font:500 clamp(1.375rem,2.6cqi,2rem)/1.3 var(--f-display);letter-spacing:-.02em;color:var(--ink-3)}
+.quote figcaption{font-size:.9375rem;color:var(--ink-3)}
+.quote .ph{position:absolute;top:-.7rem;left:1.5rem;background:var(--accent-soft);color:var(--accent-text);font:500 .75rem var(--f-mono);text-transform:uppercase;letter-spacing:.05em;padding:.2rem .55rem;border-radius:4px}
+.shot{border-radius:12px;overflow:hidden;border:1px solid var(--rule);aspect-ratio:16/10;background:var(--sunk)}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+
+/* ── case study + about pages ── */
+.only-site .extra-frame{display:none}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font-size:.875rem;color:var(--ink-3);margin-bottom:2rem}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px}
+.crumbs a:hover{color:var(--ink)}
+.crumbs [aria-current]{color:var(--ink)}
+.cs-hero,.ab-hero{padding-block:2rem clamp(3rem,6cqi,5rem)}
+.cs-hero h1,.ab-hero h1{font:600 clamp(2.5rem,5.6cqi,4.75rem)/1 var(--f-display);letter-spacing:-.04em;margin-block:1rem 1.5rem;max-width:18ch}
+.cs-hero h1 .serif,.ab-hero h1 .serif{color:var(--accent-text)}
+.cs-sum{font-size:clamp(1.0625rem,1.5cqi,1.25rem);color:var(--ink-2);max-width:60ch;margin-bottom:2rem}
+.cs-meta{display:grid;gap:1.25rem;border-block:1px solid var(--rule);padding-block:1.5rem;margin-bottom:1.5rem}
+@container (min-width:800px){.cs-meta{grid-template-columns:1fr 2fr 1fr 1fr}}
+.cs-meta dt{color:var(--accent-text);margin-bottom:.35rem}
+.cs-meta dd{color:var(--ink-2);font-size:.9375rem}
+.cs-hero .tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.cs-body{padding-block:clamp(3rem,6cqi,5rem)}
+.cs-grid{display:grid;gap:2.5rem}
+@container (min-width:960px){.cs-grid{grid-template-columns:13rem 1fr}}
+.toc{display:none}
+@container (min-width:960px){.toc{display:flex;flex-direction:column;gap:.1rem;position:sticky;top:5.5rem;align-self:start}}
+.toc .mono{margin-bottom:.5rem}
+.toc a{display:flex;align-items:center;min-height:40px;padding-left:.9rem;border-left:2px solid var(--rule);color:var(--ink-2);font-size:.9375rem}
+.toc a[aria-current]{border-color:var(--accent);color:var(--ink);font-weight:600}
+.cs-article{max-width:44rem}
+.cs-article h2{font:600 clamp(1.5rem,2.6cqi,2rem)/1.15 var(--f-display);letter-spacing:-.025em;margin-block:3rem 1rem;display:flex;gap:.9rem;align-items:baseline}
+.cs-article h2 .mono{font-size:.875rem}
+.cs-article p{color:var(--ink-2);font-size:1.0625rem;line-height:1.7;margin-bottom:1rem}
+.one-col{grid-template-columns:1fr!important;font-size:1rem}
+.cs-outcome{display:flex;gap:1.25rem;align-items:center;padding:1.5rem;border-radius:16px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+.cs-outcome b{font:600 2.75rem/1 var(--f-display);letter-spacing:-.03em;color:var(--accent-text)}
+.cs-outcome span{color:var(--ink);font-size:1rem}
+.cs-flow{border:1px solid var(--rule);border-radius:16px}
+.decision{border:1px solid var(--rule);border-radius:16px;padding:1.5rem;background:var(--surface);margin-bottom:1rem}
+.decision h3{font:600 1.25rem/1.2 var(--f-display);letter-spacing:-.015em;margin-bottom:1rem}
+.decision dl{display:grid;gap:.9rem}
+.decision dl div{display:grid;gap:.25rem}
+@container (min-width:700px){.decision dl div{grid-template-columns:7rem 1fr}}
+.decision dt{color:var(--accent-text)}
+.decision dd{color:var(--ink-2);font-size:.9375rem}
+.cs-next{padding-block:2.5rem}
+.next{display:grid;grid-template-columns:1fr auto;gap:.35rem 1rem;align-items:center}
+.next .mono{grid-column:1}
+.next b{font:600 clamp(1.5rem,3cqi,2.5rem)/1.1 var(--f-display);letter-spacing:-.03em;grid-column:1}
+.next .arrow{grid-row:1/3;grid-column:2;width:56px;height:56px}
+.next:hover .arrow{background:var(--accent);border-color:var(--accent);color:var(--on-accent);transform:rotate(-45deg)}
+.ab-grid{display:grid;gap:2.5rem;align-items:end}
+@container (min-width:900px){.ab-grid{grid-template-columns:1.5fr 1fr}}
+.ab-portrait{aspect-ratio:1;border-radius:18px;overflow:hidden;background:radial-gradient(120% 80% at 70% 0%,color-mix(in srgb,var(--accent) 38%,transparent),transparent 60%),#252320;position:relative;max-width:360px;justify-self:end;width:100%}
+.ab-portrait img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:100%;width:auto;max-width:none;filter:grayscale(1)}
+.xp-row h3{font:600 1.375rem/1.2 var(--f-display);letter-spacing:-.02em}
+.cred{list-style:none;margin-top:1.25rem;border-top:1px solid var(--ink)}
+.cred li{display:grid;gap:.2rem;padding-block:1rem;border-bottom:1px solid var(--rule)}
+.cred b{font:600 1.0625rem/1.35 var(--f-display)}
+.cred span{color:var(--ink-3);font-size:.875rem}
+
+
+/* ── theme refinements ── */
+.site .card-top .mono,.site .channel .mono,.site .facts dt,.site .cs-meta dt,.site .decision dt,.site .trusted-label{font:600 .8125rem/1.4 var(--f-body);text-transform:none;letter-spacing:0}
+.site .card-top .mono,.site .channel .mono,.site .trusted-label{color:var(--ink-3)}
+/* ruled, not boxed: services */
+.svc{border:0;border-top:1px solid var(--ink);border-radius:0;background:none;margin-bottom:0;padding-block:2rem}
+.svc+.svc{border-top-color:var(--rule-strong)}
+.svc-body{padding:0 2.5rem 0 0}
+.svc-art{border:1px solid var(--rule);border-radius:16px}
+@container (max-width:959px){.svc-body{padding:0 0 1.5rem}}
+/* ruled, not boxed: contact channels */
+.channels{gap:0;border-top:1px solid var(--ink)}
+@container (min-width:900px){.channels{grid-template-columns:repeat(3,1fr)}}
+.channel,.channel:first-child{background:none!important;color:var(--ink)!important;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:1.5rem 1.5rem 1.5rem 0}
+@container (min-width:900px){.channel+.channel{border-left:1px solid var(--rule);padding-left:1.5rem}}
+.channel:first-child b{color:var(--accent-text)}
+.channel:hover,.channel:first-child:hover{background:none!important;border-color:var(--rule)}
+.channel:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.channel:first-child small,.channel:first-child .muted{color:var(--ink-3)!important}
+
+/* mobile frame */
+.devices{display:grid;gap:2rem;align-items:start;padding-bottom:4rem}
+@media(min-width:1000px){.devices{grid-template-columns:auto 1fr}}
+.phone{width:390px;max-width:100%;height:780px;border:10px solid var(--deep);border-radius:46px;overflow:hidden;background:var(--paper);box-shadow:var(--shadow);justify-self:center}
+.phone iframe{width:100%;height:100%;border:0;display:block}
+.notes{display:grid;gap:1rem}
+.note{border-left:2px solid var(--accent);padding:.25rem 0 .25rem 1rem}
+.note b{font:600 1rem var(--f-display);display:block;margin-bottom:.2rem}
+.note span{color:var(--ink-2);font-size:.9375rem}
+
+/* reveal */
+@media (prefers-reduced-motion:no-preference){
+  .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+  .js .reveal.in{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* site-only mode (used by the phone iframe) */
+.only-site .board,.only-site .frame-label,.only-site .devices{display:none}
+.only-site .browser{border:0;border-radius:0;box-shadow:none}
+.only-site .chrome{display:none}
+.only-site .wrap.outer{padding:0;max-width:none}
+
+/* ── portrait: full photo, filling the frame (no cutout edge) ── */
+.portrait-card img,.ab-portrait img{inset:0;left:0;transform:none;width:100%;height:100%;max-width:100%;object-fit:cover;object-position:50% 12%;filter:grayscale(1) contrast(1.04) brightness(.92)}
+.portrait-card::after{z-index:1;background-size:auto;background-image:linear-gradient(180deg,transparent 55%,rgb(18 18 16/.55))}
+.ab-portrait img{object-position:50% 8%}
+
+/* ── portrait toned into the dark: warm duotone + vignette ── */
+.portrait-card,.ab-portrait{background:#1F1D1A;isolation:isolate}
+.portrait-card img,.ab-portrait img{filter:grayscale(1) brightness(.78) contrast(1.15);mix-blend-mode:luminosity;opacity:.95}
+.ab-portrait::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
+.portrait-card::after,.ab-portrait::after{background-size:auto;background-image:
+  radial-gradient(90% 70% at 78% 0%,rgb(255 90 31/.28),transparent 60%),
+  radial-gradient(85% 75% at 50% 32%,transparent 30%,rgb(31 29 26/.55) 62%,rgb(31 29 26/.95) 100%),
+  linear-gradient(180deg,transparent 55%,rgb(31 29 26/.6));
+  mix-blend-mode:normal}
+
+/* ── About: light hero, natural colour photo (no toning) ── */
+.tone-light .ab-portrait{background:var(--sunk);border:1px solid var(--rule);isolation:auto}
+.tone-light .ab-portrait img{filter:none;mix-blend-mode:normal;opacity:1;object-position:50% 10%}
+.tone-light .ab-portrait::after{display:none}
+@container (min-width:900px){.tone-light .ab-portrait{aspect-ratio:4/5;max-width:340px}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js");if(location.search.includes("site"))document.documentElement.classList.add("only-site");
+try{const t=localStorage.getItem("mock-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+<!-- ═════════════════ DESIGN BOARD ═════════════════ -->
+<header class="board">
+  <div class="wrap">
+    <div class="board-top">
+      <span class="mono muted">Portfolio redesign · Visual direction v2 · Dec 2026</span>
+      <button class="toggle" id="themeBtn" type="button" aria-label="Toggle light and dark theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <span>Light / Dark</span>
+      </button>
+    </div>
+    <div class="board-intro">
+      <div>
+        <span class="mono sec-idx" style="display:block;margin-bottom:1rem">Concept — “The Ledger”</span>
+        <h1>Precise like a settlement record, <span class="serif">warm</span> like a person.</h1>
+      </div>
+      <p>The current site uses the familiar dark-navy developer template. This direction moves to a calm, editorial system built on the idea of a financial ledger: warm paper, near-black ink, ruled lines, tabular numbers and one signal-orange accent. It lets the engineering work — payments that fail safely, migrations without cutovers — carry the page instead of decoration.</p>
+    </div>
+
+    <div class="spec">
+      <div class="cell c-12">
+        <h3 class="mono muted">Principles</h3>
+        <ol class="principles">
+          <li><b>Content is the hero</b><span>Case studies, decisions and outcomes lead. Big type, generous space, no stock-tech gradients.</span></li>
+          <li><b>Ruled, not boxed</b><span>Hairline rules and a 12-column grid organise the page like a statement — fewer cards, more structure.</span></li>
+          <li><b>One signal colour</b><span>Orange marks only what matters: the active state, the key word, the next action.</span></li>
+        </ol>
+      </div>
+
+      <div class="cell c-7">
+        <h3 class="mono muted">Colour tokens</h3>
+        <div class="swatches">
+          <div class="sw"><i style="background:var(--paper)"></i><div><b>Paper</b>--paper</div></div>
+          <div class="sw"><i style="background:var(--surface)"></i><div><b>Surface</b>--surface</div></div>
+          <div class="sw"><i style="background:var(--ink)"></i><div><b>Ink</b>--ink</div></div>
+          <div class="sw"><i style="background:var(--ink-2)"></i><div><b>Ink 2</b>--ink-2</div></div>
+          <div class="sw"><i style="background:var(--rule)"></i><div><b>Rule</b>--rule</div></div>
+          <div class="sw"><i style="background:var(--accent)"></i><div><b>Signal</b>--accent</div></div>
+          <div class="sw"><i style="background:var(--accent-text)"></i><div><b>Signal text</b>AA on paper</div></div>
+          <div class="sw"><i style="background:var(--ok)"></i><div><b>Settled</b>--ok</div></div>
+        </div>
+        <p class="muted" style="font-size:.8125rem;margin-top:1rem">Light: ink on paper 17:1. Orange is used as a fill behind ink, or as the darker “signal text” tone (≥4.5:1). Dark mode uses lifted, desaturated tones — toggle above.</p>
+      </div>
+
+      <div class="cell c-5">
+        <h3 class="mono muted">Components</h3>
+        <div class="comp">
+          <a class="btn btn-primary" href="#">Read case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="cv/nahabwe-brian-cv.pdf" download>Download CV</a>
+        </div>
+        <div class="comp">
+          <span class="tag">Java 25</span><span class="tag">Spring Boot 4</span><span class="tag">Kafka</span><span class="tag">Resilience4j</span>
+        </div>
+        <div class="comp"><span class="pill"><span class="dot"></span>In production</span></div>
+        <div class="metric" style="border:0;padding:0"><b>&gt;90%</b><span>of client deposits through the mobile-money integrations</span></div>
+      </div>
+
+      <div class="cell c-12">
+        <h3 class="mono muted">Typography — Inter Tight · Instrument Serif · JetBrains Mono</h3>
+        <div class="type-row"><span class="mono muted">Display 96</span><span style="font:600 clamp(2.5rem,6vw,5.5rem)/.95 var(--f-display);letter-spacing:-.045em">Fails <span class="serif" style="color:var(--accent-text)">safely.</span></span></div>
+        <div class="type-row"><span class="mono muted">H2 56</span><span style="font:600 clamp(1.75rem,3.5vw,3.5rem)/1 var(--f-display);letter-spacing:-.035em">Selected work</span></div>
+        <div class="type-row"><span class="mono muted">H3 28</span><span style="font:600 1.75rem/1.1 var(--f-display);letter-spacing:-.02em">Migrating a staff console off a monolith</span></div>
+        <div class="type-row"><span class="mono muted">Body 17</span><span style="color:var(--ink-2);max-width:62ch">Every deposit and withdrawal ultimately becomes a call to a mobile-money provider. The original client was written for the happy path.</span></div>
+        <div class="type-row"><span class="mono muted">Mono 12</span><span class="mono">POST /deposits · 202 Accepted · idempotent</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═════════════════ HOMEPAGE MOCKUP ═════════════════ -->
+<div class="wrap outer">
+  <div class="frame-label"><span class="mono muted">Homepage — desktop</span><span class="mono muted">Real content from the current site</span></div>
+  <div class="browser">
+    <div class="chrome"><i></i><i></i><i></i><span>bryan.umbatech.com</span></div>
+
+    <div class="site">
+      <a class="skip" href="#main">Skip to content</a>
+      <header class="s-head tone-dark">
+        <div class="wrap">
+          <a class="brand" href="#"><span class="mark">NB</span>Nahabwe Brian</a>
+          <nav class="s-nav" aria-label="Primary">
+            <a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a>
+          </nav>
+          <div class="s-head-r">
+            <span class="pill clock"><span class="dot"></span><span id="clock">Kampala 00:00</span></span>
+            <a class="btn btn-ghost cv-btn" href="cv/nahabwe-brian-cv.pdf" download>Download CV <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a>
+            <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16M4 16h16"/></svg></button>
+          </div>
+        </div>
+        <nav class="mnav" id="mnav" aria-label="Mobile" hidden>
+          <a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a>
+          <div class="mnav-cta"><a class="btn btn-primary" href="#contact">Start a project</a><a class="btn btn-ghost" href="cv/nahabwe-brian-cv.pdf" download>Download CV</a></div>
+        </nav>
+      </header>
+
+      <main id="main" tabindex="-1">
+        <!-- HERO -->
+        <section class="hero tone-dark">
+          <div class="wrap hero-grid">
+            <div>
+              <ul class="socials" aria-label="Profiles">
+                <li><a href="#">GitHub</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">X</a></li>
+              </ul>
+              <p class="hero-name">Nahabwe Brian</p>
+              <span class="mono muted">Senior Backend Engineer // Payments &amp; Financial Systems</span>
+              <h1>I build the backend systems that <span class="serif">move money.</span></h1>
+              <p class="hero-bio">Senior Backend Engineer specializing in Java, Spring Boot, Payments, and Financial Systems based in Kampala, Uganda. 8+ years shipping for FinTech, NGOs and the African Union.</p>
+              <div class="hero-cta">
+                <a class="btn btn-primary" href="#contact">Start a project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+                <a class="btn btn-ghost" href="#work">See the work</a>
+              </div>
+            </div>
+            <div class="portrait-card">
+              <a class="badge" href="#contact" aria-label="Let's talk about your project">
+                <svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#circ">LET'S TALK · START A PROJECT · LET'S TALK ·</textPath></text></svg>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+              </a>
+              <img src="../src/assets/portrait.jpg" alt="Portrait of Nahabwe Brian" width="853" height="1280">
+              <div class="receipt" aria-hidden="true">
+                <div class="r-head"><span>POST /deposits</span><span class="ok">202</span></div>
+                <div class="r-row"><span>channel</span><span>MTN MoMo</span></div>
+                <div class="r-row"><span>idempotency</span><span>ref 7f3a…c21</span></div>
+                <div class="r-row"><span>callback</span><span>outbox ✓</span></div>
+                <div class="r-foot"><span>status</span><span class="ok">SETTLED</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TRUSTED BY -->
+        <section class="trusted tone-dark" aria-label="Organisations I've built for">
+          <span class="mono muted trusted-label">Organisations I've built for</span>
+          <div class="marquee"><div class="marquee-track">
+            <span>XENO Investment</span><span>African Union</span><span>Umba Technologies</span><span>Rexial</span><span>UNICEF Uganda</span><span>OMNI-Tech</span>
+            <span aria-hidden="true">XENO Investment</span><span aria-hidden="true">African Union</span><span aria-hidden="true">Umba Technologies</span><span aria-hidden="true">Rexial</span><span aria-hidden="true">UNICEF Uganda</span><span aria-hidden="true">OMNI-Tech</span>
+          </div></div>
+        </section>
+
+        <!-- SERVICES -->
+        <section class="sec tone-light" id="services">
+          <div class="wrap">
+            <div class="sec-head reveal">
+              <div><span class="mono sec-idx">01 — Services</span><h2 style="margin-top:.75rem">What you can hire me for</h2></div>
+              <p>Architecture, code and operations from one engineer, so the system you sign off on is the system that runs in production.</p>
+            </div>
+
+            <article class="svc reveal">
+              <div class="svc-body">
+                <h3>Payment integrations</h3>
+                <p class="svc-sub">Take money in and pay it out — safely, on every network.</p>
+                <p>Mobile money, bank APIs, direct debits and merchant collections. I build payment flows that never charge twice, never lose a callback, and keep working when a provider slows down.</p>
+                <ul class="checks"><li>MTN &amp; Airtel mobile-money APIs</li><li>Bank transfers &amp; direct debits</li><li>Idempotency, retries &amp; reconciliation</li><li>Settlement and fee reporting</li></ul>
+                <div class="tags"><span class="tag">Spring Boot</span><span class="tag">Kafka</span><span class="tag">Resilience4j</span><span class="tag">Redis</span></div>
+              </div>
+              <div class="svc-art">
+                <div class="mini-flow">
+                  <div class="flow-step"><span class="n">01</span><div><b>Collect UGX 50,000</b><small>ref 7f3a…c21 · duplicate → 409</small></div><em>idempotent</em></div>
+                  <div class="flow-step"><span class="n">02</span><div><b>MTN MoMo</b><small>breaker per tenant × product</small></div><em>isolated</em></div>
+                  <div class="flow-step"><span class="n">03</span><div><b>Callback → outbox</b><small>persisted before publishing</small></div><em>durable</em></div>
+                  <div class="flow-step"><span class="n">04</span><div><b>Ledger updated</b><small>reconciled against provider status</small></div><em class="em-ok">settled</em></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="svc reveal">
+              <div class="svc-body">
+                <h3>Backend platforms &amp; APIs</h3>
+                <p class="svc-sub">The core your apps, partners and staff run on.</p>
+                <p>From an investing platform to a multi-tenant SaaS product: clean APIs, secure sign-in with roles, event-driven services, and architecture written down so your team can keep growing it.</p>
+                <ul class="checks"><li>REST APIs &amp; event-driven services</li><li>Multi-tenant SaaS, isolated per customer</li><li>Sign-in, roles &amp; permissions (Keycloak)</li><li>Migrating legacy systems without a big-bang cutover</li></ul>
+                <div class="tags"><span class="tag">Java 25</span><span class="tag">Spring Boot 4</span><span class="tag">PostgreSQL</span><span class="tag">Keycloak</span></div>
+              </div>
+              <div class="svc-art">
+<pre class="code mini-code"><span class="c"># tenant resolved from the signed token</span>
+<span class="k">GET</span> <span class="t">/api/v1/portfolios/{id}</span>
+Authorization: Bearer eyJhbGciOi…
+
+<span class="k">200 OK</span>
+{
+  <span class="t">"tenant"</span>: "acme-sacco",
+  <span class="t">"nav"</span>: 1.0842,
+  <span class="t">"currency"</span>: "UGX",
+  <span class="t">"updatedAt"</span>: "2026-12-04T09:00:00+03:00"
+}</pre>
+              </div>
+            </article>
+
+            <article class="svc reveal">
+              <div class="svc-body">
+                <h3>Cloud, DevOps &amp; monitoring</h3>
+                <p class="svc-sub">Ship often, roll back fast, hear about problems first.</p>
+                <p>CI/CD pipelines, containers, zero-downtime deploys and dashboards with alerts — so releases are routine and issues surface through alerts, not customer complaints.</p>
+                <ul class="checks"><li>CI/CD with tests &amp; quality gates</li><li>Docker, Kubernetes, GKE &amp; Cloud Run</li><li>Rolling deploys with automatic rollback</li><li>Prometheus &amp; Grafana dashboards and alerts</li></ul>
+                <div class="tags"><span class="tag">GitLab CI</span><span class="tag">Docker Swarm</span><span class="tag">Kubernetes</span><span class="tag">Grafana</span></div>
+              </div>
+              <div class="svc-art">
+                <div class="pipeline">
+                  <span class="mono muted">pipeline · main</span>
+                  <div class="stages"><span class="st ok">build ✓</span><span class="st ok">test ✓</span><span class="st ok">sonar ✓</span><span class="st run">deploy ●</span></div>
+                  <div class="pl-stat"><b>60 → 15</b><span>minutes per deploy after rebuilding the pipeline at Rexial</span></div>
+                  <div class="bars" aria-hidden="true"><i style="height:40%"></i><i style="height:55%"></i><i style="height:35%"></i><i style="height:70%"></i><i style="height:50%"></i><i style="height:62%"></i><i style="height:45%"></i><i style="height:80%"></i><i style="height:58%"></i><i style="height:66%"></i><i style="height:48%"></i><i style="height:74%"></i></div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- WORK -->
+        <section class="sec tone-dark" id="work">
+          <div class="wrap">
+            <div class="sec-head reveal">
+              <div><span class="mono sec-idx">02 — Selected work</span><h2 style="margin-top:.75rem">Some of my work, designed and shipped</h2></div>
+              <p>Payment rails, investing channels and platforms — each with a full write-up of the problem, the decisions and the trade-offs.</p>
+            </div>
+
+            <div class="cards">
+              <a class="card card-wide" href="#">
+                <div class="card-top"><span class="mono muted">01 · Mobile-money gateway</span><span class="pill"><span class="dot"></span>In production</span></div>
+                <h3>XENO — payments that fail safely</h3>
+                <p>The service behind deposits and withdrawals through MTN and Airtel mobile money — now the route for more than 90% of client deposits. Rebuilt so a slow provider can't take the platform down or lose a callback.</p>
+                <div class="tags"><span class="tag">Payments</span><span class="tag">Java 25</span><span class="tag">Spring Boot 4.1</span><span class="tag">Kafka</span></div>
+                <span class="card-link">Read the case study →</span>
+              </a>
+              <a class="card" href="#">
+                <div class="card-top"><span class="mono muted">02 · USSD investing</span><span class="mono muted">2023 — 2026</span></div>
+                <h3>Investing on any phone</h3>
+                <p>Open an account, set goals and invest from a basic feature phone, across two networks. Under 500 ms responses while monthly visitors grew from 50,000 to over 200,000.</p>
+                <div class="tags"><span class="tag">WebFlux</span><span class="tag">Reactive Redis</span><span class="tag">Kafka</span></div>
+                <span class="card-link">Read the case study →</span>
+              </a>
+              <a class="card" href="#">
+                <div class="card-top"><span class="mono muted">03 · Bank &amp; MNO payments</span><span class="mono muted">Contract</span></div>
+                <h3>Rexial — real-time payments</h3>
+                <p>Event-driven services connecting banks and mobile networks for direct debits, merchant collections and settlement reporting, on Google Cloud.</p>
+                <div class="tags"><span class="tag">Kafka</span><span class="tag">GKE</span><span class="tag">Cloud Run</span></div>
+                <span class="card-link">Read the case study →</span>
+              </a>
+              <a class="card" href="#">
+                <div class="card-top"><span class="mono muted">04 · Events platform</span><span class="mono muted">Consulting</span></div>
+                <h3>African Union — AU INNOFEST ’26</h3>
+                <p>Bilingual programme, speakers and QR-coded accreditation for a two-day event at AU headquarters. Designed, built and shipped solo in two months.</p>
+                <div class="tags"><span class="tag">Spring Boot</span><span class="tag">React</span><span class="tag">GCP</span></div>
+                <span class="card-link">Read the case study →</span>
+              </a>
+              <a class="card" href="#">
+                <div class="card-top"><span class="mono muted">05 · Business systems</span><span class="mono muted">2026 — now</span></div>
+                <div class="shot"><img src="assets/umba-sacco-demo.jpg" alt="The public SACCO demo built by Umba Technologies" width="800" height="703" loading="lazy"></div>
+                <h3>Umba — SACCO, loans &amp; rentals</h3>
+                <p>Three installable web apps for organisations in East Africa, each with a public self-serve demo, on one shared Spring Boot and React platform.</p>
+                <div class="tags"><span class="tag">Spring Boot</span><span class="tag">Next.js</span><span class="tag">Docker Swarm</span></div>
+                <span class="card-link">Try the live demo →</span>
+              </a>
+              <a class="card" href="#">
+                <div class="card-top"><span class="mono muted">06 · Legacy migration</span><span class="pill"><span class="dot dot-run"></span>In progress</span></div>
+                <h3>Off a monolith, one endpoint at a time</h3>
+                <p>Moving a staff console from Grails to Spring Boot 4 behind per-endpoint switches — reversible slices instead of a big-bang cutover, recorded in 29 ADRs.</p>
+                <div class="tags"><span class="tag">Strangler pattern</span><span class="tag">Keycloak</span><span class="tag">MySQL</span></div>
+                <span class="card-link">Read the case study →</span>
+              </a>
+              <a class="card" href="#">
+                <div class="card-top"><span class="mono muted">07 · Notifications</span><span class="mono muted">2026</span></div>
+                <h3>Multi-tenant SMS, email &amp; push</h3>
+                <p>One shared service for every channel, with tenant isolation enforced by PostgreSQL itself and new providers added as drop-in plugins.</p>
+                <div class="tags"><span class="tag">PostgreSQL RLS</span><span class="tag">Kafka</span><span class="tag">Testcontainers</span></div>
+                <span class="card-link">Read the case study →</span>
+              </a>
+              <a class="card card-yours" href="#contact">
+                <span class="mono">08 · Your project</span>
+                <h3>This space is for yours.</h3>
+                <span class="btn btn-primary" style="align-self:flex-start">Tell me about it <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+              </a>
+            </div>
+            <p class="more">There's more: hardening a core investment platform, NGO data collection and UNICEF workflow automation. The full list is in my CV. <a class="link-u" href="cv/nahabwe-brian-cv.pdf" download>Download CV</a></p>
+          </div>
+        </section>
+
+        <!-- PROCESS -->
+        <section class="sec tone-light tone-sunk" id="process">
+          <div class="wrap">
+            <div class="sec-head reveal">
+              <div><span class="mono sec-idx">03 — Process</span><h2 style="margin-top:.75rem">How we'd work together</h2></div>
+              <p>No disappearing for two months. You see progress every week and always know what's next.</p>
+            </div>
+            <div class="rules rules-4">
+              <div class="rule"><span class="mono">01</span><h3>Talk it through</h3><p>A short call about what you're building and who it's for. You get scope, timeline and a quote in writing.</p></div>
+              <div class="rule"><span class="mono">02</span><h3>Design the system</h3><p>Architecture, data model and API contract written down first, so changes happen while they're still cheap.</p></div>
+              <div class="rule"><span class="mono">03</span><h3>Build in the open</h3><p>Weekly demos on a staging link, with tests and CI from day one. You always know what's done.</p></div>
+              <div class="rule"><span class="mono">04</span><h3>Launch &amp; support</h3><p>Zero-downtime deploys, monitoring and alerts set up properly — and I stay around for fixes and new features.</p></div>
+            </div>
+            <a class="btn btn-accent" href="#contact" style="margin-top:2.5rem">Book a first call <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="sec tone-light about-sec" id="about">
+          <div class="wrap">
+            <span class="mono sec-idx">04 — About</span>
+            <p class="about-lead reveal">I'm Brian. Since 2017 I've built the systems behind deposits, savings and payments in East Africa — mobile-money rails, a USSD investing channel and platforms for the African Union. I care about the parts users never see: payments that can't double-charge, callbacks that survive outages, and alerts that fire before customers notice.</p>
+            <div class="stats">
+              <div class="metric"><b>8+</b><span>years building backend and payment systems</span></div>
+              <div class="metric"><b>&gt;90%</b><span>of XENO client deposits through my mobile-money integrations</span></div>
+              <div class="metric"><b>200k+</b><span>monthly visitors on the USSD channel I built</span></div>
+              <div class="metric"><b>3+</b><span>junior developers mentored through code review</span></div>
+            </div>
+            <dl class="facts">
+              <div><dt class="mono">Now</dt><dd>Co-founder &amp; CTO, Umba Technologies<br>Software Engineer, XENO Investment</dd></div>
+              <div><dt class="mono">Clients</dt><dd>African Union, Rexial, UNICEF Uganda</dd></div>
+              <div><dt class="mono">Education</dt><dd>BSc Software Engineering, Makerere University</dd></div>
+              <div><dt class="mono">Languages</dt><dd>English, Runyankole, Luganda</dd></div>
+            </dl>
+            <a class="btn btn-ghost" href="cv/nahabwe-brian-cv.pdf" download>Download full CV <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a>
+            <figure class="quote" hidden>
+              <span class="ph">Placeholder — awaiting a real quote</span>
+              <blockquote>“A real sentence from a colleague or client goes here — ideally about one specific thing you built and what it changed for them.”</blockquote>
+              <figcaption><b>Name Surname</b><br>Role, Organisation · shown with their permission</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="contact tone-dark" id="contact">
+          <div class="wrap">
+            <span class="mono sec-idx">05 — Start a project</span>
+            <h2>Got a system to build? <span class="serif">Let's talk.</span></h2>
+            <div class="channels">
+              <a class="channel" href="mailto:nahabwebrian24@gmail.com"><span class="mono muted">Email me</span><b>nahabwebrian24@gmail.com</b><small>Best for a project brief</small></a>
+              <a class="channel" href="#"><span class="mono muted">LinkedIn</span><b>in/nahabwe-brian</b><small>Message me directly</small></a>
+              <a class="channel" href="#"><span class="mono muted">GitHub</span><b>bryannahabwe</b><small>See how I write code</small></a>
+            </div>
+            <dl class="facts facts-3">
+              <div><dt class="mono">Based in</dt><dd>Kampala, Uganda</dd></div>
+              <div><dt class="mono">Time zone</dt><dd>EAT (UTC+3)</dd></div>
+              <div><dt class="mono">Works with</dt><dd>Teams worldwide, remote</dd></div>
+            </dl>
+            <div class="foot">
+              <span>© 2026 Nahabwe Brian · Kampala, Uganda</span>
+              <nav aria-label="Footer"><a class="link-u" href="#">Writing</a><a class="link-u" href="#">GitHub</a><a class="link-u" href="#">LinkedIn</a><a class="link-u" href="#">X</a></nav>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="frame-label"><span class="mono muted">Homepage — mobile (390px)</span><span class="mono muted">Same page, live</span></div>
+  <div class="devices">
+    <div class="phone"><iframe src="?site" title="Mobile preview of the redesigned homepage" loading="lazy"></iframe></div>
+    <div class="notes">
+      <div class="note"><b>Light and dark, mixed</b><span>Five bands: slate hero, light services, slate work, light process and about, slate contact. Each section sets its own colour tokens, so the mix looks the same in light and dark mode.</span></div>
+      <div class="note"><b>New structure (after the reference)</b><span>Hero → organisations I've built for → services → selected work → process → about → start a project. The site now speaks to people who'd hire you, not only to recruiters.</span></div>
+      <div class="note"><b>Services</b><span>Three things you can be hired for, each with a small visual: payment integrations, backend platforms &amp; APIs, cloud/DevOps &amp; monitoring.</span></div>
+      <div class="note"><b>Facts only</b><span>Every figure and client name comes from your CV or site data. Your bio is kept word for word. No phone number is shown.</span></div>
+      <div class="note"><b>Needs your call</b><span>(1) "Download CV" now links a public CV PDF (no phone number) for you to review. (3) The process steps and "works with teams worldwide" are promises. Edit them to match how you actually work.</span></div>
+      <div class="note"><b>Review fixes</b><span>44px tap targets, 12px minimum text, darker green (AA), headline is now the h1, skip link, a working mobile menu, one main button per screen, and sections stay visible if scripts fail.</span></div>
+      <div class="note"><b>Testimonial slot</b><span>Hidden until a real, approved quote arrives.</span></div>
+      <div class="note"><b>Moved off the homepage</b><span>The experience timeline and the "How I build" rules move to /about. Your writing stays at /insights and is linked from the footer.</span></div>
+    </div>
+  </div>
+  <!-- ═════════ CASE STUDY PAGE ═════════ -->
+  <div class="extra-frame">
+  <div class="frame-label"><span class="mono muted">Case study page — /work/mobile-money-gateway</span><span class="mono muted">Content from projects.ts</span></div>
+  <div class="browser">
+    <div class="chrome"><i></i><i></i><i></i><span>bryan.umbatech.com/work/mobile-money-gateway</span></div>
+    <div class="site">
+      <section class="tone-dark cs-hero">
+        <div class="wrap">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="#">Home</a><span aria-hidden="true">/</span><a href="#">Work</a><span aria-hidden="true">/</span><span aria-current="page">Mobile-money gateway</span></nav>
+          <span class="mono sec-idx">Payments · Resilience</span>
+          <h1>A mobile-money gateway that <span class="serif">fails safely</span></h1>
+          <p class="cs-sum">Rebuilding the service that moves customer deposits and withdrawals through the MTN MoMo Open API, so that a slow or failing provider can no longer take the platform down with it — or lose a payment callback.</p>
+          <dl class="cs-meta">
+            <div><dt class="mono">Client</dt><dd>XENO Investment</dd></div>
+            <div><dt class="mono">Role</dt><dd>Core engineer on the rebuild and the platform migration</dd></div>
+            <div><dt class="mono">Period</dt><dd>2022 — 2026</dd></div>
+            <div><dt class="mono">Status</dt><dd><span class="pill"><span class="dot"></span>In production</span></dd></div>
+          </dl>
+          <div class="tags"><span class="tag">Java 25</span><span class="tag">Spring Boot 4.1</span><span class="tag">Resilience4j</span><span class="tag">Kafka</span><span class="tag">Redis</span><span class="tag">k6</span><span class="tag">WireMock</span></div>
+        </div>
+      </section>
+      <section class="tone-light cs-body">
+        <div class="wrap cs-grid">
+          <aside class="toc" aria-label="On this page"><span class="mono muted">On this page</span><a href="#" aria-current="true">Problem</a><a href="#">Constraints</a><a href="#">Architecture</a><a href="#">Decisions</a><a href="#">Outcomes</a></aside>
+          <article class="cs-article">
+            <div class="cs-outcome"><b>&gt;90%</b><span>of client deposits now arrive through the MTN and Airtel mobile-money integrations.</span></div>
+            <h2><span class="mono sec-idx">01</span> Problem</h2>
+            <p>Every deposit and withdrawal in the investment platform ultimately becomes a call to a mobile-money provider. The original client was written for the happy path: no connect or read timeouts, no retry policy, no circuit breaker, and a fresh OAuth token fetched on every single call.</p>
+            <p>When the provider slowed down, request threads queued behind it and the slowness spread upstream. When the message broker was briefly unavailable, provider callbacks — the only signal that money had actually moved — could be dropped.</p>
+            <h2><span class="mono sec-idx">02</span> Constraints</h2>
+            <ul class="checks one-col"><li>Money-moving calls must never be duplicated by an automatic retry.</li><li>Downstream consumers depend on existing Kafka topics and payload shapes.</li><li>Several tenants and products share the gateway; one must not starve the others.</li><li>Customer phone numbers and request bodies stay out of logs.</li></ul>
+            <h2><span class="mono sec-idx">03</span> Request and callback path</h2>
+            <div class="flow cs-flow">
+              <div class="flow-step"><span class="n">01</span><div><b>Platform request</b><small>Unique reference ID; duplicates rejected with 409</small></div><em>idempotent</em></div>
+              <div class="flow-step"><span class="n">02</span><div><b>Token cache</b><small>OAuth tokens refreshed ahead of expiry, not per call</small></div><em>cached</em></div>
+              <div class="flow-step"><span class="n">03</span><div><b>Bulkhead + breaker</b><small>Per tenant × product; 2 s connect, 10 s read</small></div><em>isolated</em></div>
+              <div class="flow-step"><span class="n">04</span><div><b>Callback → outbox</b><small>Persisted to a Redis outbox before publishing</small></div><em>durable</em></div>
+              <div class="flow-step"><span class="n">05</span><div><b>Kafka + reconcile</b><small>Existing topics byte-for-byte; unconfirmed status pulled</small></div><em class="em-ok">settled</em></div>
+            </div>
+            <h2><span class="mono sec-idx">04</span> Decisions</h2>
+            <div class="decision"><h3>No automatic retries on POST</h3><dl><div><dt class="mono">Chose</dt><dd>Writes are attempted once and reconciled; only idempotent GETs retry, once, with backoff.</dd></div><div><dt class="mono">Instead of</dt><dd>Retry everything with exponential backoff.</dd></div><div><dt class="mono">Why</dt><dd>A retried disbursement that the provider actually processed is a double payment. Reconciliation is slower but never wrong.</dd></div></dl></div>
+            <div class="decision"><h3>Outbox before broker</h3><dl><div><dt class="mono">Chose</dt><dd>Persist each callback to an outbox, publish asynchronously, republish anything pending.</dd></div><div><dt class="mono">Instead of</dt><dd>Publish directly to Kafka inside the callback handler.</dd></div><div><dt class="mono">Why</dt><dd>The callback is the source of truth that money moved; it must survive a broker outage rather than depend on one.</dd></div></dl></div>
+            <h2><span class="mono sec-idx">05</span> Outcomes</h2>
+            <ul class="checks one-col"><li>Production traffic moved onto the provider's new platform, with the previous one kept as a fallback.</li><li>Callback events publish on the existing topics with identical payloads — no downstream service had to change.</li><li>A slow provider now uses a bounded slice of capacity for one tenant and product, not the whole thread pool.</li></ul>
+          </article>
+        </div>
+      </section>
+      <section class="tone-dark cs-next">
+        <div class="wrap"><a class="next" href="#"><span class="mono muted">Next case study</span><b>Investing over USSD on any phone</b><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ═════════ ABOUT PAGE ═════════ -->
+  <div class="frame-label"><span class="mono muted">About page — /about</span><span class="mono muted">Content from experience.ts and profile.ts</span></div>
+  <div class="browser">
+    <div class="chrome"><i></i><i></i><i></i><span>bryan.umbatech.com/about</span></div>
+    <div class="site">
+      <section class="tone-light ab-hero">
+        <div class="wrap ab-grid">
+          <div>
+            <span class="mono sec-idx">About</span>
+            <h1>Backend engineer, co-founder, <span class="serif">builder of systems that settle.</span></h1>
+            <p class="cs-sum">Senior Backend Engineer specializing in Java, Spring Boot, Payments, and Financial Systems based in Kampala, Uganda. 8+ years building mobile-money integrations, investment and savings platforms, and multi-tenant SaaS.</p>
+            <div class="hero-cta"><a class="btn btn-primary" href="#">Start a project</a><a class="btn btn-ghost" href="cv/nahabwe-brian-cv.pdf" download>Download CV</a></div>
+          </div>
+          <div class="ab-portrait"><img src="../src/assets/portrait.jpg" alt="Portrait of Nahabwe Brian" width="853" height="1280" loading="lazy"></div>
+        </div>
+      </section>
+      <section class="tone-light tone-sunk sec">
+        <div class="wrap">
+          <div class="sec-head"><div><span class="mono sec-idx">01 — Experience</span><h2 style="margin-top:.75rem">Where I've worked</h2></div><p>Roles and dates from my CV.</p></div>
+          <div class="xp">
+            <div class="xp-row"><span class="when">2026 — Present</span><div><h3>Umba Technologies<span class="kind">Co-founder</span></h3><span class="role">Co-founder &amp; Chief Technology Officer</span></div><div><p>SACCO, loan and rental management systems on a shared Spring Boot, PostgreSQL and React platform, run on Docker Swarm with zero-downtime rolling deploys.</p><div class="tags"><span class="tag">Spring Boot</span><span class="tag">PostgreSQL</span><span class="tag">Docker Swarm</span><span class="tag">Ansible</span></div></div></div>
+            <div class="xp-row"><span class="when">Apr 2022 — Present</span><div><h3>XENO Investment</h3><span class="role">Software Engineer</span></div><div><p>MTN and Airtel mobile-money integrations, the USSD investing channel, monitoring from scratch with Prometheus and Grafana, and the console's migration to Spring Boot 4.</p><div class="tags"><span class="tag">Java 17–25</span><span class="tag">WebFlux</span><span class="tag">Kafka</span><span class="tag">Keycloak</span></div></div></div>
+            <div class="xp-row"><span class="when">Aug — Sep 2026</span><div><h3>AU InnoLab<span class="kind">Consultancy</span></h3><span class="role">Consultant — Events Management Platform</span></div><div><p>Sole developer of the platform that ran AU INNOFEST '26 at the African Union headquarters in Addis Ababa.</p><div class="tags"><span class="tag">Spring Boot</span><span class="tag">React</span><span class="tag">GCP</span></div></div></div>
+            <div class="xp-row"><span class="when">Sep 2024 — Jun 2026</span><div><h3>Rexial<span class="kind">Contract</span></h3><span class="role">Backend Software Engineer</span></div><div><p>Payment services connecting banks and mobile networks; GitLab CI that cut deploys from about an hour to 15 minutes.</p><div class="tags"><span class="tag">Kafka</span><span class="tag">GKE</span><span class="tag">GitLab CI</span></div></div></div>
+            <div class="xp-row"><span class="when">Aug 2017 — Mar 2022</span><div><h3>OMNI-Tech U Ltd</h3><span class="role">Software Developer</span></div><div><p>An M&amp;E data-collection platform used by NGOs, Camunda workflows for UNICEF Uganda, Odoo modules and Metabase dashboards.</p><div class="tags"><span class="tag">Spring Boot</span><span class="tag">Camunda</span><span class="tag">Odoo</span></div></div></div>
+          </div>
+        </div>
+      </section>
+      <section class="tone-dark sec">
+        <div class="wrap">
+          <div class="sec-head"><div><span class="mono sec-idx">02 — Approach</span><h2 style="margin-top:.75rem">How I build</h2></div><p>The same few decisions show up in every system I've shipped.</p></div>
+          <div class="rules">
+            <div class="rule"><span class="mono">Rule 01</span><h3>Never retry a write.</h3><p>A retried disbursement the provider already processed is a double payment. Writes run once and reconcile.</p></div>
+            <div class="rule"><span class="mono">Rule 02</span><h3>Contain the blast radius.</h3><p>Breakers and bulkheads per tenant and product, so one partner's outage stays theirs.</p></div>
+            <div class="rule"><span class="mono">Rule 03</span><h3>Make contracts explicit.</h3><p>Tests that fail when a new write path emits different events than the old one.</p></div>
+          </div>
+        </div>
+      </section>
+      <section class="tone-light sec">
+        <div class="wrap two">
+          <div><span class="mono sec-idx">03 — Education</span><ul class="cred"><li><b>BSc Software Engineering — Second Class Honours (Upper Division)</b><span>Makerere University, Kampala · 2013 – 2017</span></li></ul></div>
+          <div><span class="mono sec-idx">04 — Credentials</span><ul class="cred"><li><b>McKinsey Forward Programme</b><span>McKinsey &amp; Company · 2023</span></li><li><b>Spring Boot</b><span>Amigoscode · Certificate</span></li><li><b>Intro to SQL</b><span>Kaggle · Certificate</span></li><li><b>Intro to Programming (Python)</b><span>Kaggle · Certificate</span></li></ul></div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div style="height:4rem"></div>
+  </div>
+
+</div>
+
+<script>
+const root=document.documentElement;
+document.getElementById("themeBtn").addEventListener("click",()=>{
+  const dark=root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme=dark?"light":"dark";
+  try{localStorage.setItem("mock-theme",root.dataset.theme)}catch(e){}
+  const f=document.querySelector(".phone iframe");
+  try{f.contentDocument.documentElement.dataset.theme=root.dataset.theme}catch(e){}
+});
+const mb=document.getElementById("menuBtn"),mn=document.getElementById("mnav");
+mb.addEventListener("click",()=>{const o=mb.getAttribute("aria-expanded")==="true";mb.setAttribute("aria-expanded",String(!o));mb.setAttribute("aria-label",o?"Open menu":"Close menu");mn.hidden=o});
+mn.addEventListener("click",e=>{if(e.target.closest("a")){mn.hidden=true;mb.setAttribute("aria-expanded","false")}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!mn.hidden){mn.hidden=true;mb.setAttribute("aria-expanded","false");mb.focus()}});
+function tick(){const t=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Africa/Kampala"}).format(new Date());document.getElementById("clock").textContent="Kampala "+t}
+tick();setInterval(tick,30000);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
