@@ -6,7 +6,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 @page{size:A4;margin:0}
-:root{--slate:#2D2B28;--slate-2:#37342F;--on:#F2F0EA;--on-2:#C6C4BC;--on-3:#AEA99F;--ink:#121210;--ink-2:#3A3935;--ink-3:#6B6A63;--rule:#DDD9CF;--accent:#FF5A1F;--accent-text:#B83A0C;--accent-dk:#FF8A5C;--side:66mm}
+:root{--slate:#17140F;--slate-2:#221E18;--on:#F4EFE6;--on-2:#CFC6B6;--on-3:#A39A8B;--ink:#17140F;--ink-2:#4A4339;--ink-3:#6B6357;--rule:#E2DACB;--accent:#C2410C;--accent-text:#A8380B;--accent-dk:#EE8350;--side:66mm}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:210mm}
 body{font:400 9pt/1.42 "Inter Tight",system-ui,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -19,14 +19,14 @@ a{color:inherit;text-decoration:none}
 
 /* sidebar content, page 1 */
 .side{position:absolute;top:0;left:0;width:var(--side);padding:14mm 6mm 0 8mm;color:var(--on);z-index:1}
-.portrait{width:30mm;height:30mm;border-radius:3mm;overflow:hidden;background:#E9E6DF;position:relative;margin-bottom:7mm}
+.portrait{width:30mm;height:30mm;border-radius:3mm;overflow:hidden;background:#ECE5D8;position:relative;margin-bottom:7mm}
 .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 10%;}
 .side h2{font:500 7pt "JetBrains Mono",monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--accent-dk);margin:0 0 2.2mm;padding-bottom:1.6mm;border-bottom:.6pt solid rgb(255 255 255/.14)}
 .side section{margin-bottom:6.5mm}
 .side p,.side li,.side dd{color:var(--on-2);font-size:8.4pt;line-height:1.5}
 .side .c a,.side .c .row{display:flex;align-items:center;gap:2mm;color:var(--on);font-size:7.7pt;line-height:1.3;margin-bottom:1.8mm;white-space:nowrap}
 .side .c .row{color:var(--on-2)}
-.side .c i{flex:none;width:5mm;height:5mm;border-radius:1.2mm;background:var(--accent);color:#1F1D1A;display:grid;place-items:center}
+.side .c i{flex:none;width:5mm;height:5mm;border-radius:1.2mm;background:var(--accent);color:#17140F;display:grid;place-items:center}
 .side .c i svg{width:2.9mm;height:2.9mm}
 .side ul{list-style:none}
 .side dl dt{color:var(--on);font-weight:600;font-size:8.2pt;margin-top:1.8mm}
@@ -61,16 +61,16 @@ ul.b li::before{content:"";position:absolute;left:0;top:1.9mm;width:1.5mm;height
 .job-h h4{font:600 10.6pt/1.25 "Inter Tight",sans-serif;letter-spacing:-.01em}
 .job-h h4 span{font:500 9.2pt "Inter Tight",sans-serif;color:var(--ink-3)}
 .when{color:var(--ink-3);white-space:nowrap}
-.kind{display:inline-flex;align-items:center;gap:1mm;margin-left:2mm;padding:.5mm 1.8mm .5mm 1.4mm;border-radius:1mm;background:#FFE7DC;color:#B83A0C;font:600 6.4pt/1.2 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.05em;vertical-align:1.5pt}
-.kind::before{content:"";width:1.2mm;height:1.2mm;border-radius:50%;background:#FF5A1F}
+.kind{display:inline-flex;align-items:center;gap:1mm;margin-left:2mm;padding:.5mm 1.8mm .5mm 1.4mm;border-radius:1mm;background:#F6DCCB;color:#A8380B;font:600 6.4pt/1.2 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.05em;vertical-align:1.5pt}
+.kind::before{content:"";width:1.2mm;height:1.2mm;border-radius:50%;background:#C2410C}
 .edu-main{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm 6mm}
 .edu-main b{display:block;font-weight:600;font-size:9pt;line-height:1.35}
 .edu-main span{color:var(--ink-3);font-size:8.4pt}
 .work{display:grid;grid-template-columns:1fr 1fr;gap:3mm 5mm}
-.w{padding-left:3.2mm;border-left:1.2pt solid #FF5A1F;break-inside:avoid}
+.w{padding-left:3.2mm;border-left:1.2pt solid #C2410C;break-inside:avoid}
 .w-h{display:grid;gap:.4mm;margin-bottom:.8mm}
 .w-h b{font:600 9.8pt/1.3 "Inter Tight",sans-serif}
-.w-h a,.w-h .links a{font:500 6.8pt "JetBrains Mono",monospace;color:#B83A0C;letter-spacing:.02em}
+.w-h a,.w-h .links a{font:500 6.8pt "JetBrains Mono",monospace;color:#A8380B;letter-spacing:.02em}
 .w-h .links{display:flex;flex-wrap:wrap;gap:.5mm 2.4mm}
 .w-h a{white-space:nowrap}
 .w p{font-size:8.6pt;color:var(--ink-2)}
