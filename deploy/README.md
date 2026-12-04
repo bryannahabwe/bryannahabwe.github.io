@@ -2,34 +2,36 @@
 
 The portfolio is live in two places, built from the same `main` branch:
 
-| Address | Host | Pipeline |
+| Address | Host | How it deploys |
 |---|---|---|
-| https://bryan.umbatech.com (canonical) | cognix server, `bryan-portfolio` container | GitLab `cognix2/myportfolio` → `.gitlab-ci.yml` |
-| https://bryannahabwe.github.io | GitHub Pages, `gh-pages` branch | GitHub `bryannahabwe/bryannahabwe.github.io` → `.github/workflows/deploy.yml` |
+| https://bryan.umbatech.com (canonical) | cognix server, Docker Swarm stack `bryan-portfolio` | Push `main` to GitLab `cognix2/myportfolio` → `.gitlab-ci.yml` triggers `cognix2/infra`, which runs the Ansible ship |
+| https://bryannahabwe.github.io | GitHub Pages, `gh-pages` branch | Push `main` to GitHub → `.github/workflows/deploy.yml` |
 
 Both builds put `https://bryan.umbatech.com` in canonical tags, the sitemap and structured
-data, so search engines treat the github.io copy as a duplicate of the umbatech one.
-Push `main` to both remotes to keep them in sync.
+data, so search engines treat the github.io copy as a duplicate. Push `main` to both remotes.
 
-| File | Where it goes | Purpose |
-|---|---|---|
-| `compose-service.yml` | Paste the `bryan-portfolio:` block into `/opt/cognix/docker-compose.yml` | Builds and runs the site (nginx serving the static build) |
-| `nginx/bryan.umbatech.com.conf` | Shared `nginx` container's `nginx.conf`, inside `http { … }` | HTTPS for bryan.umbatech.com, http → https |
-| `container-nginx.conf` | Nothing to place: baked into the image | Serves `dist/` inside the container, with caching rules |
-| `remote-deploy.sh` | Nothing to place: CI pipes it over SSH | Creates or updates `/opt/cognix/myportfolio`, rebuilds the service, health-checks it |
+The server side (stack, nginx site, certificate, health check) is defined in the infra repo:
+`systems/bryan-portfolio.yml` in `cognix2/infra`. This repo only provides the `Dockerfile` and
+`container-nginx.conf` (nginx inside the image, with caching rules).
 
-No `.env` lines are needed.
+## Deploy by hand
 
-## One-time setup
+When CI is unavailable (for example, the group is out of CI minutes), from a clone of the infra
+repo with the vault password at `~/.config/cognix-infra/vault-pass`:
 
-1. **DNS (Cloudflare, umbatech.com zone):** `A  bryan → 164.68.120.35`, DNS only (grey cloud).
-2. **Certificate:** nothing to do. The existing `umbatech.com` certificate includes `*.umbatech.com`.
-3. **Compose:** add the service block to `/opt/cognix/docker-compose.yml`.
-4. **nginx:** add the server blocks to the shared `nginx.conf`. Don't reload yet: nginx
-   resolves the upstream per request, so it's safe, but the site 502s until the first deploy.
-5. **GitLab:** `SERVER_IP` and `SERVER_SSH_KEY` must be available to `cognix2/myportfolio`
-   (group-level variables already cover it if that's where they're set).
-6. **Deploy:** push `main` to GitLab. The first pipeline clones into `/opt/cognix/myportfolio`,
-   builds the image and starts the container.
-7. **Reload nginx:** `docker exec nginx nginx -t && docker exec nginx nginx -s reload`
-8. **Check:** `curl -I https://bryan.umbatech.com` → `200`; `http://` → `301`.
+```bash
+ansible-playbook playbooks/ship.yml -e system=bryan-portfolio
+```
+
+It builds `main` from GitLab, so push first. Then commit the updated `releases/bryan-portfolio.yml`
+in the infra repo.
+
+## One-time CI setup
+
+1. **cognix2/infra → Settings → CI/CD → Variables:** `VAULT_PASS` (protected, masked) and
+   `INFRA_PUSH_TOKEN` (a project access token with `write_repository`). `SERVER_IP` and
+   `SERVER_SSH_KEY` are group-level variables already.
+2. **cognix2/myportfolio → Settings → CI/CD → Job token permissions:** add `cognix2/infra`, so
+   the infra pipeline can fetch this repo.
+3. Whoever pushes to `main` here needs at least Developer access to `cognix2/infra` to trigger
+   its pipeline.

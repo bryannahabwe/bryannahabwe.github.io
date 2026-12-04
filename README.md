@@ -33,7 +33,7 @@ Tokens (colour, type scale, spacing, motion) are defined once in `src/styles/tok
 
 `main` is pushed to two remotes: GitHub (`bryannahabwe/bryannahabwe.github.io`) and GitLab (`cognix2/myportfolio`).
 
-- **bryan.umbatech.com:** pushing to GitLab `main` runs `.gitlab-ci.yml` — build, link check, then rebuild the `bryan-portfolio` container on the server. Setup: `deploy/README.md`.
+- **bryan.umbatech.com:** pushing to GitLab `main` runs `.gitlab-ci.yml` — build, link check, then it triggers the `cognix2/infra` pipeline, which ships the site to Docker Swarm with Ansible. Setup and manual deploys: `deploy/README.md`.
 - **github.io, automatic:** pushing to GitHub `main` runs `.github/workflows/deploy.yml` — build, link check, then publish `dist/` to `gh-pages`. Requires *Settings → Actions → General → Workflow permissions → Read and write*.
 - **github.io, manual:** `npm run deploy` builds and pushes `dist/` to `gh-pages` with the `gh-pages` package.
 
